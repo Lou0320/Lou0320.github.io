@@ -12,32 +12,8 @@ const EMAILJS_TEMPLATE_ID = 'template_lou0320';
 
 emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
-// ─── Scroll-Based Blur Animation Speed ───────────────────────────────────────
-let lastScrollY = window.scrollY;
-let scrollVelocity = 0;
-
-window.addEventListener('scroll', () => {
-    scrollVelocity = Math.abs(window.scrollY - lastScrollY);
-    lastScrollY = window.scrollY;
-    
-    const bgShapes = document.querySelectorAll('.bg-shape');
-    bgShapes.forEach((shape, i) => {
-        // Base speeds: 5s to 8s (already faster)
-        const baseSpeeds = [5, 6, 7, 5.5, 6.5, 5.2, 6.8, 5.3, 5.8, 6.2, 5.5, 6.8];
-        const baseSpeed = baseSpeeds[i] || 6;
-        
-        // Min speed when not scrolling, max speed when scrolling fast
-        const minSpeed = baseSpeed;
-        const maxSpeed = baseSpeed * 0.15; // 6-7x faster when scrolling fast
-        
-        // Cap velocity at 30 for even more aggressive speed
-        const cappedVelocity = Math.min(scrollVelocity, 30);
-        const speedFactor = Math.max(0.15, 1 - (cappedVelocity / 30) * 0.85);
-        const newSpeed = minSpeed * speedFactor;
-        
-        shape.style.animationDuration = newSpeed + 's';
-    });
-}, { passive: true });
+// Scroll-based background speed adjustments removed — background animations
+// will use fixed, slow durations so they stay calm and don't react to scroll.
 
 // ─── Smooth Scroll ───────────────────────────────────────────────────────────
 document.querySelectorAll('nav a').forEach(link => {
