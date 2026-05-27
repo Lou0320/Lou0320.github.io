@@ -21,6 +21,14 @@
     --font-artsy: 'Limelight', cursive;
     --font-sub: 'Pixelify', sans-serif;
 }
+/* Remove default underline from links globally; buttons keep their visual style */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+a:hover {
+    text-decoration: none;
+}
 html {
     scroll-behavior: smooth;
 }
@@ -306,6 +314,11 @@ section.visible {
     font-family: var(--font-sub);
     box-shadow: 0 2px 8px rgba(163,201,249,0.15);
     transition: background 0.2s, color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
 }
 .lang-tag:hover {
     background: var(--accent-blue);

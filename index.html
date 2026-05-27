@@ -1,4 +1,13 @@
     <style>
+        html { scroll-behavior: smooth; }
+        :root { --header-offset: 0px; --debug-ref-percent: 0.25; }
+        /* Debug overlay (temporary) to visualize detection band and flags */
+        #debug-overlay { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; display: none; }
+        #debug-overlay.active { display: block; }
+        #debug-overlay .debug-line { position: absolute; left: 0; right: 0; height: 2px; background: rgba(120,100,255,0.9); box-shadow: 0 0 6px rgba(120,100,255,0.6); transform: translateY(-1px); }
+        #debug-overlay .debug-markers { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+        #debug-overlay .debug-marker { position: absolute; right: 8px; background: rgba(255,255,255,0.9); color: #111; padding: 3px 6px; border-radius: 6px; font-size: 12px; transform: translateY(-50%); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+        #debug-overlay .debug-marker.active { background: #7b4dff; color: #fff; }
         /* ...existing code... */
         .bg-art {
             position: fixed;
@@ -119,7 +128,6 @@
             animation: float3 32s ease-in-out infinite;
         }
         nav a {
-            /* ...existing code... */
             position: relative;
         }
         nav a::after {
@@ -143,7 +151,14 @@
             transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
             position: relative;
             z-index: 1 !important;
+            scroll-margin-top: 100px; /* default offset for in-page anchors (adjusted by JS at runtime) */
         }
+        /* Normalize section title spacing for consistent visual alignment */
+        .section-title { margin: 0 0 0.75rem 0; padding: 0.25rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+        /* Let the browser use the computed header offset for default anchor jumps */
+        html { scroll-padding-top: var(--header-offset); }
+        /* invisible marker placed at the end of sections to improve scroll targets */
+        .section-flag { display: block; width: 1px; height: 1px; visibility: hidden; }
         section.visible {
             opacity: 1;
             transform: none;
@@ -421,25 +436,43 @@
                 }
                 window.addEventListener('scroll', revealSections);
                 window.addEventListener('DOMContentLoaded', revealSections);
-                // Nav active link highlight
-                function setActiveNav() {
-                    const scrollPos = window.scrollY + 100;
-                    document.querySelectorAll('section').forEach(section => {
-                        const id = section.id;
-                        const navLink = document.querySelector(`nav a[href="#${id}"]`);
-                        if (navLink) {
-                            const offset = section.offsetTop;
-                            const height = section.offsetHeight;
-                            if (scrollPos >= offset && scrollPos < offset + height) {
-                                navLink.classList.add('active');
-                            } else {
-                                navLink.classList.remove('active');
-                            }
+                // Nav active link highlight: simple title-distance approach (reliable across browsers)
+                (function(){
+                    const REF_PERCENT = 0.25; // where in the viewport we consider as the "active" reference
+                    let ticking = false;
+
+                    function updateActiveByTitle() {
+                        // respect recent manual clicks briefly
+                        const holdMs = 900;
+                        if (typeof _lastManualActivation !== 'undefined' && _lastManualActivation.id && (Date.now() - _lastManualActivation.time) < holdMs) {
+                            return; // keep manual activation
                         }
-                    });
-                }
-                window.addEventListener('scroll', setActiveNav);
-                window.addEventListener('DOMContentLoaded', setActiveNav);
+                        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+                        const refY = Math.round(viewportH * REF_PERCENT);
+                        const candidates = Array.from(document.querySelectorAll('section')).map(section => {
+                            const title = section.querySelector('.section-title') || section.querySelector('h1, h2, h3');
+                            if (!title) return null;
+                            const top = title.getBoundingClientRect().top;
+                            return { id: section.id, top, dist: Math.abs(top - refY) };
+                        }).filter(Boolean);
+                        if (!candidates.length) return;
+                        const best = candidates.reduce((a,b) => a.dist < b.dist ? a : b);
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        const winner = document.querySelector(`nav a[href="#${best.id}"]`);
+                        if (winner) winner.classList.add('active');
+                    }
+
+                    function onScroll() {
+                        if (!ticking) {
+                            ticking = true;
+                            requestAnimationFrame(() => { updateActiveByTitle(); ticking = false; });
+                        }
+                    }
+
+                    window.addEventListener('scroll', onScroll, { passive: true });
+                    window.addEventListener('resize', updateActiveByTitle);
+                    window.addEventListener('DOMContentLoaded', updateActiveByTitle);
+                })();
             </script>
         <a href="#whoami" id="logo-link" style="display:inline-flex; align-items:center;"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo" style="height:clamp(50px, 12vw, 90px); width:auto; display:block;"></a>
         <nav>
@@ -478,7 +511,7 @@
                 </div>
             </div>
         </section>
-        <section id="projects">
+        <section id="projects" data-scroll-pos="0.7" data-flag-offset="-120">
             <div class="section-title">My Projects</div>
             <div class="projects-list">
                 <div class="project-card">
@@ -551,43 +584,47 @@
                 </div>
             </div>
         </section>
-        <section id="languages">
+        <section id="languages" data-scroll-pos="0.7">
             <div class="section-title">Languages</div>
             <div class="languages-wrap">
                 <div class="lang-group">
                     <div class="lang-group-title">Programming</div>
                     <div class="lang-tags">
-                        <span class="lang-tag">Python</span>
-                        <span class="lang-tag">C</span>
-                        <span class="lang-tag">C++</span>
-                        <span class="lang-tag">C#</span>
-                        <span class="lang-tag">JavaScript</span>
-                        <span class="lang-tag">Dart</span>
-                        <span class="lang-tag">OCaml</span>
-                        <span class="lang-tag">SQL</span>
-                        <span class="lang-tag">Prolog</span>
-                        <span class="lang-tag">Assembleur</span>
+                        <a class="lang-tag" href="https://docs.python.org/3/" target="_blank" rel="noopener">Python</a>
+                        <a class="lang-tag" href="https://en.cppreference.com/w/c" target="_blank" rel="noopener">C</a>
+                        <a class="lang-tag" href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">C++</a>
+                        <a class="lang-tag" href="https://learn.microsoft.com/dotnet/csharp/" target="_blank" rel="noopener">C#</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">JavaScript</a>
+                        <a class="lang-tag" href="https://dart.dev/" target="_blank" rel="noopener">Dart</a>
+                        <a class="lang-tag" href="https://ocaml.org/" target="_blank" rel="noopener">OCaml</a>
+                        <a class="lang-tag" href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">SQL</a>
+                        <a class="lang-tag" href="https://www.swi-prolog.org/" target="_blank" rel="noopener">Prolog</a>
+                        <a class="lang-tag" href="https://en.wikipedia.org/wiki/Assembly_language" target="_blank" rel="noopener">Assembleur</a>
+                        <a class="lang-tag" href="https://www.khronos.org/opengl/" target="_blank" rel="noopener">OpenGL (GL4Dummies)</a>
+                        <a class="lang-tag" href="https://www.libsdl.org/" target="_blank" rel="noopener">SDL</a>
                     </div>
                 </div>
                 <div class="lang-group">
                     <div class="lang-group-title">Web &amp; Markup</div>
                     <div class="lang-tags">
-                        <span class="lang-tag">HTML</span>
-                        <span class="lang-tag">CSS</span>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">HTML</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">CSS</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/XML" target="_blank" rel="noopener">XML</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/XSLT" target="_blank" rel="noopener">XSL</a>
                     </div>
                 </div>
                 <div class="lang-group">
                     <div class="lang-group-title">Spoken Languages</div>
                     <div class="lang-tags">
                         <span class="lang-tag">French<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(native)</em></span>
-                        <span class="lang-tag">English<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(C1)</em></span>
+                        <a class="lang-tag" href="https://www.britishcouncil.fr/en/english/levels" target="_blank" rel="noopener">English<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(C1)</em></a>
                         <span class="lang-tag">Spanish<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
                         <span class="lang-tag">Chinese<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
                     </div>
                 </div>
             </div>
         </section>
-        <section id="achievements">
+        <section id="achievements" data-scroll-pos="0.7">
             <div class="section-title">Achievements & Diplomas</div>
             <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
                 <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
@@ -614,7 +651,7 @@
             </ul>
             <!-- moved embed into the API8 list item -->
         </section>
-        <section id="experience">
+        <section id="experience" data-scroll-pos="0.7">
             <div class="section-title">Work Experience</div>
             <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
                 <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
@@ -639,7 +676,7 @@
                 </li>
             </ul>
         </section>
-        <section id="passions">
+        <section id="passions" data-scroll-pos="0.7" data-flag-offset="-120">
             <div class="section-title">My Passions</div>
             <div class="passions">
                     <div class="passion-item">
@@ -675,7 +712,7 @@
                 </div>
             </div>
         </section>
-        <section id="contact">
+        <section id="contact" data-scroll-pos="0.7">
             <div class="section-title">Contact Me</div>
             <form class="contact-form" id="contact-form" autocomplete="off">
                 <input type="text" name="from_name" placeholder="Your Name" required>
@@ -756,6 +793,118 @@
             logoImg.addEventListener('animationend', function() {
                 logoImg.classList.remove('spinning');
             });
+        })();
+    </script>
+    <script>
+        // Smooth, header-aware anchor scrolling for nav links
+        (function(){
+            function ensureSectionFlags() {
+                document.querySelectorAll('section').forEach(sec => {
+                    if (!sec.querySelector('.section-flag')) {
+                        const flag = document.createElement('span');
+                        flag.className = 'section-flag';
+                        flag.setAttribute('aria-hidden', 'true');
+                        // make the flag a real box so transforms affect its bounding box
+                        flag.style.display = 'block';
+                        flag.style.width = '1px';
+                        flag.style.height = '1px';
+                        flag.style.opacity = '0';
+                        // allow per-section flag offset (positive moves down, negative moves up)
+                        const offset = parseInt(sec.dataset.flagOffset || '-48', 10);
+                        if (offset !== 0) flag.style.transform = `translateY(${offset}px)`;
+                        const title = sec.querySelector('.section-title');
+                        if (title && title.parentNode === sec) sec.insertBefore(flag, title);
+                        else sec.insertBefore(flag, sec.firstChild);
+                    }
+                });
+            }
+
+            let _lastManualActivation = {id: null, time: 0};
+
+            function setActiveLinkById(id) {
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                if (!id) return;
+                const el = document.querySelector(`nav a[href="#${id}"]`);
+                if (el) el.classList.add('active');
+            }
+
+            function scrollToSection(target) {
+                const header = document.querySelector('header');
+                const headerHeight = header ? header.offsetHeight : 0;
+                const extraGap = 12; // small breathing room
+                const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+                // Prefer aligning the section's title flag so the title ends up near viewport center
+                const flag = target.querySelector('.section-flag');
+                if (flag) {
+                    const flagPosPercent = parseFloat(target.dataset.flagPos) || 0.2; // default: higher on the page
+                    const desiredViewportY = Math.round(viewportH * flagPosPercent);
+                    const flagTop = flag.getBoundingClientRect().top + window.scrollY;
+                    const top = Math.max(0, flagTop - headerHeight - desiredViewportY - extraGap);
+                    window.scrollTo({ top, behavior: 'smooth' });
+                    return;
+                }
+
+                // fallback: use target's own data-scroll-pos if present
+                const rectTop = target.getBoundingClientRect().top + window.scrollY;
+                const desiredPercent = parseFloat(target.dataset.scrollPos) || 0.08;
+                const desiredViewportY = Math.round(viewportH * desiredPercent);
+                const top = Math.max(0, rectTop - headerHeight - desiredViewportY - extraGap);
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e){
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#' ) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    const id = href.replace('#','');
+                    // immediately mark clicked link as active to avoid lag
+                    setActiveLinkById(id);
+                    _lastManualActivation.id = id;
+                    _lastManualActivation.time = Date.now();
+                    scrollToSection(target);
+                    // update URL without jumping
+                    history.pushState(null, '', href);
+                });
+            });
+
+            // Handle initial load with hash (so bookmarked links align correctly)
+            window.addEventListener('DOMContentLoaded', function(){
+                ensureSectionFlags();
+                if (location.hash) {
+                    const target = document.querySelector(location.hash);
+                    if (target) {
+                        // slight delay to ensure layout/fonts settled
+                        setTimeout(() => scrollToSection(target), 60);
+                    }
+                }
+            });
+
+            // Handle browser navigation (back/forward)
+            window.addEventListener('popstate', function(){
+                if (location.hash) {
+                    const target = document.querySelector(location.hash);
+                    if (target) scrollToSection(target);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            // Recalculate scroll-margin-top on resize to help browser anchors (fallback)
+            function updateSectionMargins(){
+                const header = document.querySelector('header');
+                const h = header ? header.offsetHeight : 0;
+                // expose value to CSS so browser native anchors respect it
+                document.documentElement.style.setProperty('--header-offset', (h + 8) + 'px');
+                document.querySelectorAll('section').forEach(s => s.style.scrollMarginTop = (h + 8) + 'px');
+                ensureSectionFlags();
+            }
+            window.addEventListener('resize', updateSectionMargins);
+            window.addEventListener('DOMContentLoaded', updateSectionMargins);
+            updateSectionMargins();
         })();
     </script>
     <script>
