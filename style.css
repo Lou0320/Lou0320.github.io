@@ -287,6 +287,25 @@ section.visible {
         box-sizing: border-box;
     }
     .intro-cta.cv-download { padding: 0; }
+    /* Make passion items stack nicely on smaller screens */
+    .passions { gap: 1rem; justify-content: stretch; }
+    .passion-item { min-width: auto; width: 100%; box-sizing: border-box; padding: 1rem; }
+}
+
+/* Strong small-screen override to prevent any horizontal overflow from passion cards */
+@media (max-width: 700px) {
+    .passions { padding: 0 0.75rem; box-sizing: border-box; }
+    .passion-item {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 0.9rem 0.9rem !important;
+        box-sizing: border-box !important;
+        margin: 0 0 0.9rem 0 !important;
+    }
+    .passion-gallery { overflow: hidden; }
+    .passion-gallery img { max-width: 100%; height: auto; display: block; }
+    html, body { overflow-x: hidden; }
 }
 @media (min-width: 701px) and (max-width: 1024px) {
     .intro-layout { padding: 0 2rem; }
@@ -382,6 +401,7 @@ section.visible {
     gap: 2rem;
     justify-content: center;
 }
+.passions { width: 100%; box-sizing: border-box; }
 .passion-item {
     background: var(--pale-blue);
     border-radius: 1rem;
@@ -390,6 +410,11 @@ section.visible {
     box-shadow: var(--shadow);
     font-size: 1.1rem;
 }
+
+/* allow flex children to shrink below their intrinsic min-width to avoid overflow */
+.passion-item { min-width: 0; }
+
+.passion-gallery img { max-width: 100%; height: auto; display: inline-block; }
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -545,7 +570,8 @@ section.visible {
         margin-bottom: 0.5rem;
     }
     .passion-item {
-        min-width: 100%;
+        /* allow shrinking on narrow viewports */
+        min-width: 0;
         padding: 1.3rem 1.8rem;
         font-size: 0.9rem;
         margin-bottom: 1rem;
@@ -703,10 +729,13 @@ section.visible {
         margin-bottom: 0.6rem;
     }
     .passion-item {
-        min-width: 100%;
-        padding: 1.5rem 2rem;
+        /* allow shrinking on these small-medium viewports */
+        min-width: 0;
+        width: 100%;
+        padding: 1.2rem 1rem;
         font-size: 0.95rem;
-        margin-bottom: 1.2rem;
+        margin-bottom: 1rem;
+        box-sizing: border-box;
     }
     .contact-form {
         max-width: 100%;
@@ -806,10 +835,45 @@ section.visible {
     }
 }
 
+/* Strong override: make passion galleries horizontal rows with limited image height */
+.passions .passion-gallery {
+    display: flex !important;
+    gap: 0.5rem !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+}
+.passions .passion-gallery img {
+    height: clamp(60px, 10vh, 110px) !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    object-fit: cover !important;
+    display: inline-block !important;
+}
+
+/* Forceful override: ensure passion cards never overflow on narrow viewports */
+@media (max-width: 820px) {
+    .passions, .passions > .passion-item { max-width: 100% !important; box-sizing: border-box !important; }
+    .passions { flex-direction: column !important; gap: 0.8rem !important; padding: 0 0.75rem !important; }
+    .passions > .passion-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 0.9rem !important;
+        margin: 0 !important;
+    }
+}
+
 /* Legacy Media Queries (kept for compatibility) */
 @media (max-width: 700px) {
     header { flex-direction: column; padding: 0.7rem 2vw; }
     section { padding: 6rem 0 2rem 0; }
     .section-title { font-size: 2rem; }
     .intro h1 { font-size: 2.2rem; }
+}
+
+/* Override legacy larger min-width for passion items on small screens */
+@media (max-width: 700px) {
+    .passion-item { min-width: auto !important; width: 100% !important; padding: 1rem !important; }
 }
