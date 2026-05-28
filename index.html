@@ -1,13 +1,6 @@
     <style>
         html { scroll-behavior: smooth; }
-        :root { --header-offset: 0px; --debug-ref-percent: 0.25; }
-        /* Debug overlay (temporary) to visualize detection band and flags */
-        #debug-overlay { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; display: none; }
-        #debug-overlay.active { display: block; }
-        #debug-overlay .debug-line { position: absolute; left: 0; right: 0; height: 2px; background: rgba(120,100,255,0.9); box-shadow: 0 0 6px rgba(120,100,255,0.6); transform: translateY(-1px); }
-        #debug-overlay .debug-markers { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-        #debug-overlay .debug-marker { position: absolute; right: 8px; background: rgba(255,255,255,0.9); color: #111; padding: 3px 6px; border-radius: 6px; font-size: 12px; transform: translateY(-50%); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-        #debug-overlay .debug-marker.active { background: #7b4dff; color: #fff; }
+        :root { --header-offset: 0px; }
         /* ...existing code... */
         .bg-art {
             position: fixed;
@@ -395,6 +388,96 @@
             font-weight: 700;
             backdrop-filter: blur(4px);
         }
+        /* CV download modal */
+        .cv-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            padding: 20px;
+        }
+        .cv-modal.open { display: flex; }
+        .cv-panel {
+            background: #ffffff;
+            color: #111;
+            border-radius: 12px;
+            padding: 18px 20px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+            position: relative;
+            text-align: center;
+        }
+        .cv-panel h3 { margin: 0 0 12px 0; font-size: 1.05rem; }
+        .cv-close { position: absolute; top: 10px; right: 10px; background: transparent; border: none; font-size: 18px; cursor: pointer; }
+        .cv-panel, .cv-panel * { font-family: var(--font-sub); }
+        .cv-options { display:flex; gap:12px; justify-content:center; align-items:center; margin-top:8px; flex-wrap:wrap; }
+        /* Pill-style option buttons with gradient hover (matches provided CSS) */
+        .cv-panel .cv-option {
+            width: 9em;
+            height: 3em;
+            border-radius: 30em;
+            font-size: 15px;
+            font-family: inherit;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            font-weight: 600;
+        }
+        .cv-panel .cv-option::before {
+            content: '';
+            width: 0;
+            height: 3em;
+            border-radius: 30em;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-image: linear-gradient(to right, #c2f0ff 0%, #a3c9f9 100%);
+            transition: .5s ease;
+            display: block;
+            z-index: -1;
+        }
+        .cv-panel .cv-option:hover::before {
+            width: 9em;
+        }
+        .cv-panel .cv-option.secondary::before {
+            background-image: linear-gradient(to right, #f0e6ff 0%, #d4b8f0 100%);
+        }
+        /* Visited flags chips under Travel */
+        .visited-flags { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; margin-top:0.6rem; }
+        .visited-flags .flag {
+            display:inline-flex; align-items:center; justify-content:center;
+            width:44px; height:36px; font-size:22px; border-radius:8px; background:#fff; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            padding:4px; transition: transform .16s ease, box-shadow .16s ease; cursor:default;
+        }
+        .visited-flags .flag:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+        .visited-flags .flag-img { width:44px; height:36px; object-fit:cover; border-radius:6px; }
+        /* Floating star stickers (scroll-reactive) */
+        #scroll-stars { position: fixed; inset: 0; pointer-events: none; z-index: 1500; }
+        .floating-star {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            background-image: url('assets/star.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            will-change: transform, opacity;
+            opacity: 0;
+            transform-origin: center;
+            transition: opacity 280ms ease, transform 380ms cubic-bezier(.22,.9,.35,1);
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
+        }
     </style>
 <!DOCTYPE html>
 <html lang="en">
@@ -423,57 +506,54 @@
         <div class="bg-shape bg-shape12"></div>
     </div>
     <header>
-            <script>
-                // ...existing code...
-                // Section fade-in on scroll
-                function revealSections() {
-                    document.querySelectorAll('section').forEach(section => {
-                        const rect = section.getBoundingClientRect();
-                        if (rect.top < window.innerHeight - 80) {
-                            section.classList.add('visible');
-                        }
-                    });
+        <!-- Title : Header this section handles header interactions (reveal sections & nav highlight) -->
+        <script>
+            // Title : Reveal Sections this section fades in sections as they approach the viewport
+            function revealSections() {
+                const threshold = window.innerHeight - 80;
+                document.querySelectorAll('section').forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top < threshold) section.classList.add('visible');
+                });
+            }
+            window.addEventListener('scroll', revealSections, { passive: true });
+            window.addEventListener('DOMContentLoaded', revealSections);
+
+            // Title : Nav Highlight this section keeps the nav underline synced with visible titles
+            (function(){
+                const REF_PERCENT = 0.25;
+                let ticking = false;
+
+                function updateActiveByTitle() {
+                    const holdMs = 900;
+                    if (typeof _lastManualActivation !== 'undefined' && _lastManualActivation.id && (Date.now() - _lastManualActivation.time) < holdMs) return;
+                    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+                    const refY = Math.round(viewportH * REF_PERCENT);
+                    const candidates = Array.from(document.querySelectorAll('section')).map(section => {
+                        const title = section.querySelector('.section-title') || section.querySelector('h1, h2, h3');
+                        if (!title) return null;
+                        const top = title.getBoundingClientRect().top;
+                        return { id: section.id, top, dist: Math.abs(top - refY) };
+                    }).filter(Boolean);
+                    if (!candidates.length) return;
+                    const best = candidates.reduce((a,b) => a.dist < b.dist ? a : b);
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    const winner = document.querySelector(`nav a[href="#${best.id}"]`);
+                    if (winner) winner.classList.add('active');
                 }
-                window.addEventListener('scroll', revealSections);
-                window.addEventListener('DOMContentLoaded', revealSections);
-                // Nav active link highlight: simple title-distance approach (reliable across browsers)
-                (function(){
-                    const REF_PERCENT = 0.25; // where in the viewport we consider as the "active" reference
-                    let ticking = false;
 
-                    function updateActiveByTitle() {
-                        // respect recent manual clicks briefly
-                        const holdMs = 900;
-                        if (typeof _lastManualActivation !== 'undefined' && _lastManualActivation.id && (Date.now() - _lastManualActivation.time) < holdMs) {
-                            return; // keep manual activation
-                        }
-                        const viewportH = window.innerHeight || document.documentElement.clientHeight;
-                        const refY = Math.round(viewportH * REF_PERCENT);
-                        const candidates = Array.from(document.querySelectorAll('section')).map(section => {
-                            const title = section.querySelector('.section-title') || section.querySelector('h1, h2, h3');
-                            if (!title) return null;
-                            const top = title.getBoundingClientRect().top;
-                            return { id: section.id, top, dist: Math.abs(top - refY) };
-                        }).filter(Boolean);
-                        if (!candidates.length) return;
-                        const best = candidates.reduce((a,b) => a.dist < b.dist ? a : b);
-                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-                        const winner = document.querySelector(`nav a[href="#${best.id}"]`);
-                        if (winner) winner.classList.add('active');
+                function onScroll() {
+                    if (!ticking) {
+                        ticking = true;
+                        requestAnimationFrame(() => { updateActiveByTitle(); ticking = false; });
                     }
+                }
 
-                    function onScroll() {
-                        if (!ticking) {
-                            ticking = true;
-                            requestAnimationFrame(() => { updateActiveByTitle(); ticking = false; });
-                        }
-                    }
-
-                    window.addEventListener('scroll', onScroll, { passive: true });
-                    window.addEventListener('resize', updateActiveByTitle);
-                    window.addEventListener('DOMContentLoaded', updateActiveByTitle);
-                })();
-            </script>
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', updateActiveByTitle);
+                window.addEventListener('DOMContentLoaded', updateActiveByTitle);
+            })();
+        </script>
         <a href="#whoami" id="logo-link" style="display:inline-flex; align-items:center;"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo" style="height:clamp(50px, 12vw, 90px); width:auto; display:block;"></a>
         <nav>
             <a href="#whoami">Who am I?</a>
@@ -506,12 +586,12 @@
                     </div>
                     <div class="intro-cta-row">
                         <a href="#projects" class="intro-cta">See my work ↓</a>
-                        <a href="assets/CV_Lou-Ann.pdf" download class="intro-cta cv-download">Download CV ↓</a>
+                        <button type="button" class="intro-cta cv-download" aria-haspopup="dialog" aria-expanded="false" onclick="(function(){const m=document.getElementById('cv-modal'); if(!m) return; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; this.setAttribute('aria-expanded','true');}).call(this);">Download CV ↓</button>
                     </div>
                 </div>
             </div>
         </section>
-        <section id="projects" data-scroll-pos="0.7" data-flag-offset="-120">
+        <section id="projects" data-scroll-pos="0.75" data-flag-offset="-120" data-flag-pos="0.15">
             <div class="section-title">My Projects</div>
             <div class="projects-list">
                 <div class="project-card">
@@ -649,7 +729,7 @@
                     <strong style="color:var(--text-dark);">Certification PIX</strong> — 2023
                 </li>
             </ul>
-            <!-- moved embed into the API8 list item -->
+            <!-- Title : Achievements this section lists achievements and embeds related media -->
         </section>
         <section id="experience" data-scroll-pos="0.7">
             <div class="section-title">Work Experience</div>
@@ -676,7 +756,7 @@
                 </li>
             </ul>
         </section>
-        <section id="passions" data-scroll-pos="0.7" data-flag-offset="-120">
+        <section id="passions" data-scroll-pos="0.75" data-flag-offset="-120" data-flag-pos="0.15">
             <div class="section-title">My Passions</div>
             <div class="passions">
                     <div class="passion-item">
@@ -705,6 +785,19 @@
                 <div class="passion-item">
                     <strong>Travel</strong><br>
                     Exploring new cultures, landscapes, and perspectives keeps me curious and inspired.
+                    <div class="visited-flags" aria-hidden="false" style="margin-top:12px;">
+                        <span class="flag" title="England">🇬🇧</span>
+                        <img class="flag flag-img" title="Wales" alt="Wales" src="https://twemoji.maxcdn.com/v/latest/svg/1f3f4-e0067-e0062-e0077-e006c-e0073-e007f.svg">
+                        <span class="flag" title="Spain">🇪🇸</span>
+                        <span class="flag" title="Italy">🇮🇹</span>
+                        <span class="flag" title="Greece">🇬🇷</span>
+                        <span class="flag" title="Cyprus">🇨🇾</span>
+                        <span class="flag" title="Turkey">🇹🇷</span>
+                        <span class="flag" title="Canada">🇨🇦</span>
+                        <span class="flag" title="Indonesia">🇮🇩</span>
+                        <span class="flag" title="Japan">🇯🇵</span>
+                        <span class="flag" title="South Korea">🇰🇷</span>
+                    </div>
                 </div>
                 <div class="passion-item">
                     <strong>Sport</strong><br>
@@ -733,10 +826,22 @@
             </div>
         </section>
     </main>
-    <!-- Image zoom modal (used by the zoom buttons injected on gallery images) -->
+    <!-- Title : Image Modal this element displays enlarged images from galleries -->
     <div id="img-zoom-modal" role="dialog" aria-hidden="true">
         <button class="close-btn" aria-label="Close image">✕</button>
         <img src="" alt="">
+    </div>
+
+    <!-- Title : CV Download Modal this popup offers French/English CV download choices -->
+    <div id="cv-modal" class="cv-modal" role="dialog" aria-hidden="true" aria-label="Download CV options">
+        <div class="cv-panel" role="document">
+            <button class="cv-close" aria-label="Close">✕</button>
+            <h3>Download CV</h3>
+            <div class="cv-options">
+                <button class="cv-option" data-file="assets/CV_Lou-Ann.pdf">🇫🇷 CV en Français</button>
+                <button class="cv-option secondary" data-file="assets/CV_in_english.pdf">🇬🇧 CV in English</button>
+            </div>
+        </div>
     </div>
 
     <script src="index.js"></script>
