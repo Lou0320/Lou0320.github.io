@@ -52,6 +52,8 @@ header {
     isolation: isolate;
     will-change: z-index;
 }
+/* ensure main content sits below a fixed header; var updated by JS on load/resize */
+main { padding-top: var(--header-offset); }
 .logo {
     font-family: 'Playfair Display', serif;
     font-size: 2rem;
@@ -130,19 +132,30 @@ section.visible {
     padding: 1rem 1rem 2.8rem 1rem;
     box-shadow: 0 8px 40px rgba(163,201,249,0.35), 0 2px 8px rgba(0,0,0,0.10);
     border-radius: 4px;
-    transform: rotate(-4deg);
+    transform: rotate(-4deg) translateX(-6px);
+    transform-origin: center center;
+    overflow: hidden;
     transition: transform 0.3s cubic-bezier(.77,0,.18,1);
-    width: 240px;
+    /* responsive width: prefer 240px but adapt on smaller viewports */
+    width: min(240px, 40vw);
 }
 .photo-polaroid:hover {
-    transform: rotate(0deg) scale(1.04);
+    transform: rotate(0deg) scale(1.04) translateX(0);
 }
 .photo-me {
     width: 100%;
-    height: 300px;
+    height: auto;
+    max-height: 300px;
     object-fit: cover;
+    object-position: center center;
     display: block;
     border-radius: 2px;
+}
+
+/* add an inner white margin so the image appears centered within the polaroid frame */
+.photo-polaroid .photo-me {
+    width: calc(100% - 18px);
+    margin: 0 9px;
 }
 .polaroid-caption {
     text-align: center;
@@ -195,7 +208,9 @@ section.visible {
     margin-bottom: 2rem;
 }
 .intro-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--accent-blue);
     color: #fff;
     text-decoration: none;
@@ -206,17 +221,20 @@ section.visible {
     letter-spacing: 1px;
     box-shadow: 0 4px 16px rgba(163,201,249,0.4);
     transition: background 0.2s, transform 0.2s;
+    box-sizing: border-box;
+    min-width: 0;
 }
 .intro-cta:hover {
     background: #7bb6f7;
     transform: translateY(-3px);
 }
-.intro-cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
-}
+ .intro-cta-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 0; /* use explicit margins on CTAs for consistent control */
+     align-items: center;
+     justify-content: flex-start;
+ }
 .cv-download {
     background: transparent;
     color: var(--accent-blue);
@@ -227,26 +245,48 @@ section.visible {
     background: var(--accent-blue);
     color: #fff;
 }
+
+/* outlined CTA style to match CV button visuals without adding cv-download class */
+.intro-cta.outlined {
+    background: transparent;
+    color: var(--accent-blue);
+    border: 2px solid var(--accent-blue);
+    box-shadow: none;
+}
+.intro-cta.outlined:hover { background: var(--accent-blue); color: #fff; }
 @media (max-width: 700px) {
     .intro-layout { gap: 2.5rem; padding: 0 1rem; }
     .intro-text h1 { font-size: 1.75rem; }
     .intro-text p { font-size: 0.95rem; }
     .intro-bio { font-size: 0.9rem; }
     .intro-hello { font-size: 1rem; }
-    .photo-polaroid { width: 180px; }
-    .photo-me { height: 220px; }
+        /* keep photo small and on the left to save horizontal space */
+        .intro-layout { flex-direction: row; align-items: center; }
+        .photo-polaroid { width: 110px; padding: 0.6rem 0.6rem 1.6rem 0.6rem; }
+        .photo-polaroid { width: min(110px, 26vw); }
+        .intro-photo-wrap { margin-right: 12px; }
+        .photo-me { max-height: 110px; width: auto; }
     .intro-text { max-width: 100%; padding: 0 0.5rem; }
     .intro-cta-row {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
         margin-top: 1rem;
     }
+    /* On small screens make the CTAs pill-shaped and centered (match CV button) */
     .intro-cta {
         text-align: center;
-        width: 100%;
+        width: auto;
         font-size: 0.9rem;
-        padding: 0.65rem 1.5rem;
+        padding: 0;
+        height: 3em;
+        min-width: 9em;
+        border-radius: 30em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
     }
+    .intro-cta.cv-download { padding: 0; }
 }
 @media (min-width: 701px) and (max-width: 1024px) {
     .intro-layout { padding: 0 2rem; }
@@ -447,8 +487,13 @@ section.visible {
         width: 150px;
         padding: 0.9rem 0.9rem 2.2rem 0.9rem;
     }
+     .intro-cta {
+        flex: 0 0 auto; /* prevent CTA from stretching */
+        margin-right: 0.75rem; /* consistent spacing to the right */
+     }
+     .intro-cta:last-child { margin-right: 0; }
     .photo-me {
-        height: 180px;
+        max-height: 180px;
     }
     .intro-text {
         max-width: 100%;
@@ -588,13 +633,11 @@ section.visible {
     }
     .intro-text p {
         font-size: 0.9rem;
-        margin-bottom: 1.2rem;
-    }
-    .intro-bio {
-        font-size: 0.85rem;
-        line-height: 1.7;
-        margin-bottom: 1.5rem;
-    }
+            /* medium-small screens: keep photo left but smaller */
+            .intro-layout { flex-direction: row; align-items: center; }
+            .photo-polaroid { width: 130px; padding: 0.9rem 0.9rem 1.8rem 0.9rem; }
+            .intro-photo-wrap { margin-right: 14px; }
+            .photo-me { max-height: 140px; width: auto; }
     .intro-hello {
         font-size: 0.95rem;
         margin-bottom: 0.5rem;
@@ -603,8 +646,9 @@ section.visible {
         width: 170px;
         padding: 1rem 1rem 2.4rem 1rem;
     }
-    .photo-me {
-        height: 200px;
+    .photo-me { max-height: 90px; width: auto; }
+    .photo-polaroid .photo-me { width: calc(100% - 12px); margin: 0 6px; }
+        max-height: 200px;
     }
     .intro-text {
         max-width: 100%;
@@ -629,12 +673,14 @@ section.visible {
         padding: 1.6rem 1.4rem;
         margin-bottom: 0.5rem;
     }
-    .project-card h3 {
-        font-size: 1.15rem;
-        margin-bottom: 0.8rem;
-    }
+            /* extra small: very small polaroid left of text */
+            .intro-layout { flex-direction: row; align-items: center; }
+            .photo-polaroid {
+                width: 100px;
+                padding: 0.6rem 0.6rem 1.4rem 0.6rem;
+            }
     .project-card p {
-        font-size: 0.9rem;
+                max-height: 90px; width: auto; 
         margin-bottom: 0.8rem;
     }
     .tag {
@@ -728,7 +774,7 @@ section.visible {
         width: 200px;
     }
     .photo-me {
-        height: 240px;
+        max-height: 240px;
     }
     .intro-cta {
         padding: 0.65rem 1.5rem;

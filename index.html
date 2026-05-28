@@ -144,7 +144,7 @@
             transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
             position: relative;
             z-index: 1 !important;
-            scroll-margin-top: 100px; /* default offset for in-page anchors (adjusted by JS at runtime) */
+            scroll-margin-top: calc(var(--header-offset) + 12px); /* dynamic header offset + safety margin */
         }
         /* Normalize section title spacing for consistent visual alignment */
         .section-title { margin: 0 0 0.75rem 0; padding: 0.25rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
@@ -464,7 +464,7 @@
         .visited-flags .flag:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
         .visited-flags .flag-img { width:44px; height:36px; object-fit:cover; border-radius:6px; }
         /* Floating star stickers (scroll-reactive) */
-        #scroll-stars { position: fixed; inset: 0; pointer-events: none; z-index: 1500; }
+        #scroll-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
         .floating-star {
             position: fixed;
             width: 120px;
@@ -477,6 +477,28 @@
             transform-origin: center;
             transition: opacity 280ms ease, transform 380ms cubic-bezier(.22,.9,.35,1);
             filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
+        }
+
+        /* --- Mobile / small screens adjustments --- */
+        @media (max-width: 720px) {
+            html, body { box-sizing: border-box; }
+            body { padding-left: 14px; padding-right: 14px; }
+            header { padding: 0.6rem 3vw; }
+            nav { display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            nav a { margin: 0 0.6rem; white-space: nowrap; }
+            section { padding: 4.5rem 0 2rem 0; min-height: auto; }
+            .intro-layout { gap: 1.25rem; }
+            .photo-polaroid { width: 160px; }
+            .section-title { font-size: 2.2rem; }
+            .passion-gallery img { height: clamp(70px, 12vh, 120px); }
+            .gallery-slider .slides .slide-img { max-height: 200px; }
+            .project-card { width: 100%; box-sizing: border-box; }
+            img { max-width: 100%; height: auto; display: block; }
+            .bg-art { display: none; }
+            /* hide or push stars to background on small screens to avoid overlap */
+            #scroll-stars { display: none; }
+            /* ensure sections are above background elements */
+            section { z-index: 2 !important; }
         }
     </style>
 <!DOCTYPE html>
@@ -582,29 +604,44 @@
                     <h1>Lou-Ann<br>Coquard-Morel</h1>
                     <p>Computer Science Student, Artist &amp; Explorer</p>
                     <div class="intro-bio">
-                        Computer science student at Université Paris 8, currently in my L3 year, working in parallel as an R&D alternance at EDF (alternance is a French program that combines full-time university studies with part-time professional experience). I blend creativity with logic — part coder, part artist, part traveller, always curious.
+                        Computer science student at Université Paris 8, currently in my L3 year, working as an R&D alternant at EDF. I blend creativity with logic — part coder, part artist, part traveller, always curious.
                     </div>
                     <div class="intro-cta-row">
-                        <a href="#projects" class="intro-cta">See my work ↓</a>
+                        <button type="button" class="intro-cta outlined" onclick="scrollToSectionById('projects')">See my work ↓</button>
                         <button type="button" class="intro-cta cv-download" aria-haspopup="dialog" aria-expanded="false" onclick="(function(){const m=document.getElementById('cv-modal'); if(!m) return; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; this.setAttribute('aria-expanded','true');}).call(this);">Download CV ↓</button>
                     </div>
                 </div>
             </div>
         </section>
-        <section id="projects" data-scroll-pos="0.75" data-flag-offset="-120" data-flag-pos="0.15">
+        <script>
+            (function(){
+                const header = document.querySelector('header');
+                function updateHeaderOffset(){
+                    const h = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+                    const extra = 14; /* safety margin to ensure content sits below header */
+                    document.documentElement.style.setProperty('--header-offset', (h + extra) + 'px');
+                }
+                // Run early and keep in sync on resize/load
+                updateHeaderOffset();
+                window.addEventListener('DOMContentLoaded', updateHeaderOffset);
+                window.addEventListener('load', updateHeaderOffset);
+                window.addEventListener('resize', updateHeaderOffset);
+            })();
+        </script>
+        <section id="projects" data-scroll-pos="0.08" data-flag-offset="80" data-flag-pos="0.18">
             <div class="section-title">My Projects</div>
             <div class="projects-list">
-                <div class="project-card">
-                    <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span></div>
-                    <h3>The Loulou Phone</h3>
-                    <p>A Gartic Phone-inspired game with a real-time multiplayer server, built as a university final project. Players draw and guess in live rounds powered by Flask and WebSockets.</p>
-                    <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
-                        <a href="https://github.com/Lou0320/loulou_phone/" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/github.png" alt="GitHub" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
-                        </a>
+                    <div class="project-card">
+                        <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span></div>
+                        <h3>The Loulou Phone</h3>
+                        <p>A Gartic Phone-inspired game with a real-time multiplayer server, built as a university final project. Players draw and guess in live rounds powered by Flask and WebSockets.</p>
+                        <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
+                            <a href="https://github.com/Lou0320/loulou_phone/" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
+                                <img src="assets/github.png" alt="GitHub" class="repo-icon">
+                                <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
+                            </a>
+                        </div>
                     </div>
-                </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">GL4Dummies</span><span class="tag">SDL</span><span class="tag">🥇 API8 2025</span></div>
                     <h3>Kirby's Adventure</h3>
@@ -623,7 +660,7 @@
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">HTML/CSS</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span><span class="tag">D3.js</span><span class="tag">Alternance</span></div>
                     <h3>Watershed Digital Twin <span style="font-size:0.85rem;font-family:inherit;">(Jumeau numérique de bassin versant)</span></h3>
-                    <p>An alternance project built during my L3 year at EDF's R&D Hydrology department (alternance: a French program combining full-time studies with part-time professional experience). An interactive web platform to present and make accessible a hydrological research study on the Loire Amont watershed — featuring interactive maps, dynamic charts, and tabbed navigation built with D3.js.</p>
+                    <p>An alternance project built during my L3 year at EDF's R&D Hydrology department (an alternance work–study project: 50% university / 50% company). An interactive web platform to present and make accessible a hydrological research study on the Loire Amont watershed — featuring interactive maps, dynamic charts, and tabbed navigation built with D3.js.</p>
                 </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">C</span><span class="tag">Algorithms</span></div>
@@ -664,7 +701,7 @@
                 </div>
             </div>
         </section>
-        <section id="languages" data-scroll-pos="0.7">
+        <section id="languages" data-scroll-pos="0.08">
             <div class="section-title">Languages</div>
             <div class="languages-wrap">
                 <div class="lang-group">
@@ -704,7 +741,7 @@
                 </div>
             </div>
         </section>
-        <section id="achievements" data-scroll-pos="0.7">
+        <section id="achievements" data-scroll-pos="0.08">
             <div class="section-title">Achievements & Diplomas</div>
             <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
                 <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
@@ -731,12 +768,12 @@
             </ul>
             <!-- Title : Achievements this section lists achievements and embeds related media -->
         </section>
-        <section id="experience" data-scroll-pos="0.7">
+        <section id="experience" data-scroll-pos="0.08">
             <div class="section-title">Work Experience</div>
             <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
                 <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
                     <strong style="color:var(--text-dark);">R&amp;D Alternance — EDF</strong><br>
-                    <span style="font-size:clamp(0.75rem, 2.5vw, 0.85rem); color:var(--text-light);">Alternance: a French program combining full-time university studies with part-time professional experience</span><br>
+                    <span style="font-size:clamp(0.75rem, 2.5vw, 0.85rem); color:var(--text-light);">Alternance: a one-year work–study programme (50% university / 50% company)</span><br>
                     <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2025 — present</span><br>
                     Developing an interactive web platform for a watershed digital twin. Designing user-friendly interfaces and building interactive visualisations with JavaScript, D3.js and mapping libraries. Collaborating with engineers on a hydrological research modelling project.
                 </li>
@@ -756,7 +793,7 @@
                 </li>
             </ul>
         </section>
-        <section id="passions" data-scroll-pos="0.75" data-flag-offset="-120" data-flag-pos="0.15">
+        <section id="passions" data-scroll-pos="0.08" data-flag-offset="80" data-flag-pos="0.18">
             <div class="section-title">My Passions</div>
             <div class="passions">
                     <div class="passion-item">
@@ -805,7 +842,7 @@
                 </div>
             </div>
         </section>
-        <section id="contact" data-scroll-pos="0.7">
+        <section id="contact" data-scroll-pos="0.08">
             <div class="section-title">Contact Me</div>
             <form class="contact-form" id="contact-form" autocomplete="off">
                 <input type="text" name="from_name" placeholder="Your Name" required>
@@ -915,7 +952,7 @@
                         flag.style.height = '1px';
                         flag.style.opacity = '0';
                         // allow per-section flag offset (positive moves down, negative moves up)
-                        const offset = parseInt(sec.dataset.flagOffset || '-48', 10);
+                        const offset = parseInt(sec.dataset.flagOffset || '80', 10);
                         if (offset !== 0) flag.style.transform = `translateY(${offset}px)`;
                         const title = sec.querySelector('.section-title');
                         if (title && title.parentNode === sec) sec.insertBefore(flag, title);
@@ -942,7 +979,7 @@
                 // Prefer aligning the section's title flag so the title ends up near viewport center
                 const flag = target.querySelector('.section-flag');
                 if (flag) {
-                    const flagPosPercent = parseFloat(target.dataset.flagPos) || 0.2; // default: higher on the page
+                    const flagPosPercent = parseFloat(target.dataset.flagPos) || 0.18; // default: higher on the page
                     const desiredViewportY = Math.round(viewportH * flagPosPercent);
                     const flagTop = flag.getBoundingClientRect().top + window.scrollY;
                     const top = Math.max(0, flagTop - headerHeight - desiredViewportY - extraGap);

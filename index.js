@@ -223,6 +223,37 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 });
 
+// Title : Global scroll helper
+window.scrollToSectionById = function(id) {
+    try {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const header = document.querySelector('header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const extraGap = 12;
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        const flag = target.querySelector('.section-flag');
+        if (flag) {
+            const flagPosPercent = parseFloat(target.dataset.flagPos) || parseFloat(target.dataset.scrollPos) || 0.18;
+            const desiredViewportY = Math.round(viewportH * flagPosPercent);
+            const flagTop = flag.getBoundingClientRect().top + window.scrollY;
+            const top = Math.max(0, flagTop - headerHeight - desiredViewportY - extraGap);
+            window.scrollTo({ top, behavior: 'smooth' });
+        } else {
+            const rectTop = target.getBoundingClientRect().top + window.scrollY;
+            const desiredPercent = parseFloat(target.dataset.scrollPos) || 0.08;
+            const desiredViewportY = Math.round(viewportH * desiredPercent);
+            const top = Math.max(0, rectTop - headerHeight - desiredViewportY - extraGap);
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        const winner = document.querySelector(`nav a[href="#${id}"]`);
+        if (winner) winner.classList.add('active');
+        window._lastManualActivation = { id, time: Date.now() };
+        try { history.pushState(null, '', '#' + id); } catch (e) { /* ignore */ }
+    } catch (e) { console.error('scrollToSectionById error', e); }
+};
+
 // Fallback: delegated click to open CV modal in case DOMContentLoaded binding missed timing
 document.addEventListener('click', function (e) {
     const trigger = e.target.closest && e.target.closest('.cv-download');
