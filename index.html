@@ -1,3 +1,509 @@
+<<<<<<< HEAD
+=======
+    <style>
+        html { scroll-behavior: smooth; }
+        :root { --header-offset: 0px; }
+        /* ...existing code... */
+        .bg-art {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            overflow: hidden;
+        }
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(32px);
+            opacity: 0.28;
+        }
+        @keyframes float1 {
+            0% { transform: translate(0, 0); opacity: 0.28; }
+            12.5% { transform: translate(60px, -60px); opacity: 0.20; }
+            25% { transform: translate(100px, 0px); opacity: 0.32; }
+            37.5% { transform: translate(60px, 60px); opacity: 0.24; }
+            50% { transform: translate(0, 100px); opacity: 0.30; }
+            62.5% { transform: translate(-60px, 60px); opacity: 0.23; }
+            75% { transform: translate(-100px, 0px); opacity: 0.31; }
+            87.5% { transform: translate(-60px, -60px); opacity: 0.25; }
+            100% { transform: translate(0, 0); opacity: 0.28; }
+        }
+        @keyframes float2 {
+            0% { transform: translate(0, 0); opacity: 0.28; }
+            12.5% { transform: translate(-70px, 50px); opacity: 0.24; }
+            25% { transform: translate(-50px, 90px); opacity: 0.33; }
+            37.5% { transform: translate(40px, 75px); opacity: 0.23; }
+            50% { transform: translate(90px, 30px); opacity: 0.31; }
+            62.5% { transform: translate(75px, -50px); opacity: 0.22; }
+            75% { transform: translate(30px, -90px); opacity: 0.32; }
+            87.5% { transform: translate(-50px, -65px); opacity: 0.24; }
+            100% { transform: translate(0, 0); opacity: 0.28; }
+        }
+        @keyframes float3 {
+            0% { transform: translate(0, 0); opacity: 0.28; }
+            12.5% { transform: translate(50px, 50px); opacity: 0.23; }
+            25% { transform: translate(0, 95px); opacity: 0.31; }
+            37.5% { transform: translate(-65px, 50px); opacity: 0.22; }
+            50% { transform: translate(-90px, -30px); opacity: 0.32; }
+            62.5% { transform: translate(-40px, -80px); opacity: 0.24; }
+            75% { transform: translate(55px, -75px); opacity: 0.30; }
+            87.5% { transform: translate(80px, -20px); opacity: 0.23; }
+            100% { transform: translate(0, 0); opacity: 0.28; }
+        }
+        .bg-shape1 {
+            width: 280px; height: 280px;
+            background: var(--accent-blue);
+            top: -80px; left: -80px;
+            animation: float1 30s ease-in-out infinite;
+        }
+        .bg-shape2 {
+            width: 220px; height: 220px;
+            background: var(--pale-blue);
+            bottom: -60px; right: -60px;
+            animation: float2 34s ease-in-out infinite;
+        }
+        .bg-shape3 {
+            width: 250px; height: 250px;
+            background: #d4b8f0;
+            top: 35%; left: 55%;
+            animation: float3 32s ease-in-out infinite;
+        }
+        .bg-shape4 {
+            width: 200px; height: 200px;
+            background: #FFC2F3;
+            top: 60%; left: -50px;
+            animation: float1 30s ease-in-out infinite reverse;
+        }
+        .bg-shape5 {
+            width: 230px; height: 230px;
+            background: #c2f0ff;
+            top: 50%; left: -30px;
+            animation: float2 34s ease-in-out infinite;
+        }
+        .bg-shape6 {
+            width: 190px; height: 190px;
+            background: #ffe6a0;
+            top: 20%; left: 30%;
+            animation: float3 32s ease-in-out infinite;
+        }
+        .bg-shape7 {
+            width: 210px; height: 210px;
+            background: #ffd6f0;
+            bottom: 10%; right: 20%;
+            animation: float1 30s ease-in-out infinite reverse;
+        }
+        .bg-shape8 {
+            width: 190px; height: 190px;
+            background: #a3c9f9;
+            top: 15%; right: -40px;
+            animation: float2 34s ease-in-out infinite reverse;
+        }
+        .bg-shape9 {
+            width: 180px; height: 180px;
+            background: #c2f0ff;
+            top: 25%; left: 10%;
+            animation: float3 32s ease-in-out infinite;
+        }
+        .bg-shape10 {
+            width: 150px; height: 150px;
+            background: #ffd6f0;
+            bottom: 30%; left: 20%;
+            animation: float1 30s ease-in-out infinite;
+        }
+        .bg-shape11 {
+            width: 160px; height: 160px;
+            background: #ffe6a0;
+            top: 70%; right: 15%;
+            animation: float2 34s ease-in-out infinite reverse;
+        }
+        .bg-shape12 {
+            width: 140px; height: 140px;
+            background: #d4b8f0;
+            bottom: 40%; right: 40%;
+            animation: float3 32s ease-in-out infinite;
+        }
+        nav a {
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0%;
+            height: 3px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+            transition: width 0.3s cubic-bezier(.77,0,.18,1);
+        }
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+        section {
+            /* ...existing code... */
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+            position: relative;
+            z-index: 1 !important;
+            scroll-margin-top: calc(var(--header-offset) + 12px); /* dynamic header offset + safety margin */
+        }
+        /* Normalize section title spacing for consistent visual alignment */
+        .section-title { margin: 0 0 0.75rem 0; padding: 0.25rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+        /* Let the browser use the computed header offset for default anchor jumps */
+        html { scroll-padding-top: var(--header-offset); }
+        /* invisible marker placed at the end of sections to improve scroll targets */
+        .section-flag { display: block; width: 1px; height: 1px; visibility: hidden; }
+        section.visible {
+            opacity: 1;
+            transform: none;
+        }
+        @keyframes logo-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        #logo-img {
+            transition: filter 0.3s;
+            position: relative;
+            z-index: 20;
+        }
+        #logo-img.spinning {
+            animation: logo-spin 0.7s cubic-bezier(.77,0,.18,1) forwards;
+        }
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: sparkle-pop 0.7s ease forwards;
+            z-index: 5;
+        }
+        @keyframes sparkle-pop {
+            0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            50%  { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
+            100% { transform: translate(calc(var(--tx)*2), calc(var(--ty)*2)) scale(0); opacity: 0; }
+        }
+        /* Passion galleries */
+        .passions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .passion-item {
+            /* transparent black panel with layered shadow */
+            background-color: rgba(0,0,0,0.56);
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset,
+                rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset,
+                rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px,
+                rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px,
+                rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
+            position: relative;
+            overflow: visible;
+            isolation: isolate;
+            transition: transform 0.28s cubic-bezier(.22,.9,.35,1), opacity 0.28s ease;
+            transform-origin: 50% 20%;
+            will-change: transform, opacity;
+        }
+        /* apply smooth scaling behavior to common row elements */
+        .project-card, .passion-item, .lang-tag, .tag, .photo-polaroid, .intro-layout > *,
+        section > .section-title, section h1, section h2, section h3, section p, .project-card h3, .project-card p {
+            transition: transform 0.28s cubic-bezier(.22,.9,.35,1), opacity 0.28s ease;
+            transform-origin: 50% 20%;
+            will-change: transform, opacity;
+        }
+        .passion-item::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 1rem;
+            background: linear-gradient(163deg, #4ea1ff 0%, #7b4dff 100%);
+            filter: blur(10px);
+            opacity: 0.14;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 0;
+        }
+        .passion-item:hover::after { opacity: 0.28; transform: scale(1.02); }
+        .passion-item > * { position: relative; z-index: 1; }
+        .passion-gallery {
+            margin-top: 0.75rem;
+            margin-top: 0.75rem;
+            display: block;
+            width: 100%;
+            gap: 0.5rem;
+            align-items: center;
+            justify-items: center;
+        }
+        .passion-gallery img {
+            height: clamp(110px, 16vh, 160px); /* responsive displayed height; original files untouched */
+            width: auto;      /* preserve aspect ratio */
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+        .passion-gallery img.small-gif {
+            height: clamp(90px, 12vh, 130px); /* slightly smaller for GIF */
+        }
+        /* Responsive YouTube embed for achievements */
+        .youtube-embed {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin: 1rem auto 0;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+        }
+        .youtube-embed.small {
+            max-width: 480px;
+            margin-top: 0.5rem;
+        }
+        .youtube-embed iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 0;
+        }
+        /* Repo / social icons */
+        .repo-icon {
+            width: clamp(28px, 6vw, 36px);
+            height: clamp(28px, 6vw, 36px);
+            margin-right: clamp(0.5rem, 1.5vw, 0.7rem);
+            filter: drop-shadow(0 2px 8px #0002);
+            transition: transform 0.18s ease, opacity 0.18s ease;
+            object-fit: contain;
+        }
+        .repo-icon:hover { transform: scale(1.08); }
+        /* Image zoom button + modal for art pictures */
+        /* no visible zoom buttons — panels should contain only the image and arrows */
+
+        /* Carousel / slider panel */
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+            max-width: none;
+            background-color: rgba(0,0,0,0.55);
+            border-radius: 1rem;
+            padding: 0; /* remove inner padding so slider touches edges when we offset */
+            overflow: hidden;
+            box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset,
+                rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset,
+                rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px,
+                rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px,
+                rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
+            isolation: isolate;
+        }
+        /* make the slider span the full width of the .passion-item (negate the item padding)
+           so there's no visible gap between the panel edge and the slide content */
+        .passion-item .gallery-slider {
+            margin-left: -1rem;
+            margin-right: -1rem;
+            width: calc(100% + 2rem);
+            border-radius: 1rem;
+        }
+        .gallery-slider::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 1rem;
+            background: linear-gradient(163deg, #4ea1ff 0%, #7b4dff 100%);
+            filter: blur(10px);
+            opacity: 0.12;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 0;
+        }
+        .gallery-slider:hover::after { opacity: 0.26; transform: scale(1.02); }
+        .gallery-slider > * { position: relative; z-index: 1; }
+        .gallery-slider .slides {
+            display: flex;
+            transition: transform 1.6s cubic-bezier(.22,.9,.35,1);
+            width: 100%;
+            opacity: 1;
+        }
+        .gallery-slider .slides .slide-img {
+            flex: 0 0 100%;
+            width: 100%;
+            max-height: 340px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #0b0b0b33;
+            display: block;
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.45);
+            color: #fff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        }
+        .slider-arrow.prev { left: 12px; }
+        .slider-arrow.next { right: 12px; }
+        /* captions removed — panels show only the image */
+        @media (max-width: 720px) {
+            .gallery-slider { max-width: none; }
+            .passion-gallery .img-zoom-wrap img { height: 180px; }
+        }
+        #img-zoom-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        #img-zoom-modal.open { display: flex; }
+        #img-zoom-modal img {
+            max-width: 95%;
+            max-height: 95%;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+        #img-zoom-modal .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+        }
+        /* CV download modal */
+        .cv-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            padding: 20px;
+        }
+        .cv-modal.open { display: flex; }
+        .cv-panel {
+            background: #ffffff;
+            color: #111;
+            border-radius: 12px;
+            padding: 18px 20px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+            position: relative;
+            text-align: center;
+        }
+        .cv-panel h3 { margin: 0 0 12px 0; font-size: 1.05rem; }
+        .cv-close { position: absolute; top: 10px; right: 10px; background: transparent; border: none; font-size: 18px; cursor: pointer; }
+        .cv-panel, .cv-panel * { font-family: var(--font-sub); }
+        .cv-options { display:flex; gap:12px; justify-content:center; align-items:center; margin-top:8px; flex-wrap:wrap; }
+        /* Pill-style option buttons with gradient hover (matches provided CSS) */
+        .cv-panel .cv-option {
+            width: 9em;
+            height: 3em;
+            border-radius: 30em;
+            font-size: 15px;
+            font-family: inherit;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            font-weight: 600;
+        }
+        .cv-panel .cv-option::before {
+            content: '';
+            width: 0;
+            height: 3em;
+            border-radius: 30em;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-image: linear-gradient(to right, #c2f0ff 0%, #a3c9f9 100%);
+            transition: .5s ease;
+            display: block;
+            z-index: -1;
+        }
+        .cv-panel .cv-option:hover::before {
+            width: 9em;
+        }
+        .cv-panel .cv-option.secondary::before {
+            background-image: linear-gradient(to right, #f0e6ff 0%, #d4b8f0 100%);
+        }
+        /* Visited flags chips under Travel */
+        .visited-flags { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; margin-top:0.6rem; }
+        .visited-flags .flag {
+            display:inline-flex; align-items:center; justify-content:center;
+            width:44px; height:36px; font-size:22px; border-radius:8px; background:#fff; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            padding:4px; transition: transform .16s ease, box-shadow .16s ease; cursor:default;
+        }
+        .visited-flags .flag:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+        .visited-flags .flag-img { width:44px; height:36px; object-fit:cover; border-radius:6px; }
+        /* Floating star stickers (scroll-reactive) */
+        #scroll-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .floating-star {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            background-image: url('assets/star.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            will-change: transform, opacity;
+            opacity: 0;
+            transform-origin: center;
+            transition: opacity 280ms ease, transform 380ms cubic-bezier(.22,.9,.35,1);
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
+        }
+
+        /* --- Mobile / small screens adjustments --- */
+        @media (max-width: 720px) {
+            html, body { box-sizing: border-box; }
+            body { padding-left: 14px; padding-right: 14px; }
+            header { padding: 0.6rem 3vw; }
+            nav { display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            nav a { margin: 0 0.6rem; white-space: nowrap; }
+            section { padding: 4.5rem 0 2rem 0; min-height: auto; }
+            .intro-layout { gap: 1.25rem; }
+            .photo-polaroid { width: 160px; }
+            .section-title { font-size: 2.2rem; }
+            .passion-gallery img { height: clamp(70px, 12vh, 120px); }
+            .gallery-slider .slides .slide-img { max-height: 200px; }
+            .project-card { width: 100%; box-sizing: border-box; }
+            img { max-width: 100%; height: auto; display: block; }
+            .bg-art { display: none; }
+            /* hide or push stars to background on small screens to avoid overlap */
+            #scroll-stars { display: none; }
+            /* ensure sections are above background elements */
+            section { z-index: 2 !important; }
+        }
+    </style>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +532,59 @@
         <div class="bg-shape bg-shape12"></div>
     </div>
     <header>
+<<<<<<< HEAD
         <a href="#whoami" id="logo-link"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo"></a>
+=======
+        <!-- Title : Header this section handles header interactions (reveal sections & nav highlight) -->
+        <script>
+            // Title : Reveal Sections this section fades in sections as they approach the viewport
+            function revealSections() {
+                const threshold = window.innerHeight - 80;
+                document.querySelectorAll('section').forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top < threshold) section.classList.add('visible');
+                });
+            }
+            window.addEventListener('scroll', revealSections, { passive: true });
+            window.addEventListener('DOMContentLoaded', revealSections);
+
+            // Title : Nav Highlight this section keeps the nav underline synced with visible titles
+            (function(){
+                const REF_PERCENT = 0.25;
+                let ticking = false;
+
+                function updateActiveByTitle() {
+                    const holdMs = 900;
+                    if (typeof _lastManualActivation !== 'undefined' && _lastManualActivation.id && (Date.now() - _lastManualActivation.time) < holdMs) return;
+                    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+                    const refY = Math.round(viewportH * REF_PERCENT);
+                    const candidates = Array.from(document.querySelectorAll('section')).map(section => {
+                        const title = section.querySelector('.section-title') || section.querySelector('h1, h2, h3');
+                        if (!title) return null;
+                        const top = title.getBoundingClientRect().top;
+                        return { id: section.id, top, dist: Math.abs(top - refY) };
+                    }).filter(Boolean);
+                    if (!candidates.length) return;
+                    const best = candidates.reduce((a,b) => a.dist < b.dist ? a : b);
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    const winner = document.querySelector(`nav a[href="#${best.id}"]`);
+                    if (winner) winner.classList.add('active');
+                }
+
+                function onScroll() {
+                    if (!ticking) {
+                        ticking = true;
+                        requestAnimationFrame(() => { updateActiveByTitle(); ticking = false; });
+                    }
+                }
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', updateActiveByTitle);
+                window.addEventListener('DOMContentLoaded', updateActiveByTitle);
+            })();
+        </script>
+        <a href="#whoami" id="logo-link" style="display:inline-flex; align-items:center;"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo" style="height:clamp(50px, 12vw, 90px); width:auto; display:block;"></a>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
         <nav>
             <a href="#whoami">Who am I?</a>
             <a href="#projects">My Projects</a>
@@ -54,15 +612,20 @@
                     <h1>Lou-Ann<br>Coquard-Morel</h1>
                     <p>HCI &amp; Interaction Design Student, Artist &amp; Explorer</p>
                     <div class="intro-bio">
+<<<<<<< HEAD
                         I'm an M1 student in <a href="https://www.ip-paris.fr/education/niveau-master-et-ingenieur/masters/mention-informatique/master-interaction-graphique-et-design" target="_blank" rel="noopener">Interaction, Graphics and Design (IGD)</a> at Institut Polytechnique de Paris. I blend science and creativity, I'm part coder, part artist and part traveller.
+=======
+                        Computer science student at Université Paris 8, currently in my L3 year, working as an R&D alternant at EDF. I blend creativity with logic — part coder, part artist, part traveller, always curious.
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                     </div>
                     <div class="intro-cta-row">
-                        <a href="#projects" class="intro-cta">See my work ↓</a>
-                        <a href="assets/CV_Lou-Ann.pdf" download class="intro-cta cv-download">Download CV ↓</a>
+                        <button type="button" class="intro-cta outlined" onclick="scrollToSectionById('projects')">See my work ↓</button>
+                        <button type="button" class="intro-cta cv-download" aria-haspopup="dialog" aria-expanded="false" onclick="(function(){const m=document.getElementById('cv-modal'); if(!m) return; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; this.setAttribute('aria-expanded','true');}).call(this);">Download CV ↓</button>
                     </div>
                 </div>
             </div>
         </section>
+<<<<<<< HEAD
 
         <section id="projects">
             <div class="section-title">My Projects</div>
@@ -72,6 +635,37 @@
                     <h3>Character Customisation as a Gateway to Learning</h3>
                     <p>A guided research project at IP Paris, supervised by Simon Perrault. I'm designing an interactive system to study how character customisation can make people want to learn about a subject, using Celtic mythology as the case study.</p>
                 </div>
+=======
+        <script>
+            (function(){
+                const header = document.querySelector('header');
+                function updateHeaderOffset(){
+                    const h = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+                    const extra = 14; /* safety margin to ensure content sits below header */
+                    document.documentElement.style.setProperty('--header-offset', (h + extra) + 'px');
+                }
+                // Run early and keep in sync on resize/load
+                updateHeaderOffset();
+                window.addEventListener('DOMContentLoaded', updateHeaderOffset);
+                window.addEventListener('load', updateHeaderOffset);
+                window.addEventListener('resize', updateHeaderOffset);
+            })();
+        </script>
+        <section id="projects" data-scroll-pos="0.08" data-flag-offset="80" data-flag-pos="0.18">
+            <div class="section-title">My Projects</div>
+            <div class="projects-list">
+                    <div class="project-card">
+                        <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span></div>
+                        <h3>The Loulou Phone</h3>
+                        <p>A Gartic Phone-inspired game with a real-time multiplayer server, built as a university final project. Players draw and guess in live rounds powered by Flask and WebSockets.</p>
+                        <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
+                            <a href="https://github.com/Lou0320/loulou_phone/" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
+                                <img src="assets/github.png" alt="GitHub" class="repo-icon">
+                                <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
+                            </a>
+                        </div>
+                    </div>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">Design Sprint</span><span class="tag">Prototyping</span><span class="tag">UX</span></div>
                     <h3>Sustainable Fashion App</h3>
@@ -92,6 +686,7 @@
                     </div>
                 </div>
                 <div class="project-card">
+<<<<<<< HEAD
                     <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">WebSockets</span></div>
                     <h3>The Loulou Phone</h3>
                     <p>A real-time multiplayer draw-and-guess web game, built as a university final project with Flask and WebSockets.</p>
@@ -108,6 +703,11 @@
                     <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
                     <h3>My Travel App</h3>
                     <p>A mobile app to plan trips and keep track of the budget.</p>
+=======
+                    <div class="project-tags"><span class="tag">HTML/CSS</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span><span class="tag">D3.js</span><span class="tag">Alternance</span></div>
+                    <h3>Watershed Digital Twin <span style="font-size:0.85rem;font-family:inherit;">(Jumeau numérique de bassin versant)</span></h3>
+                    <p>An alternance project built during my L3 year at EDF's R&D Hydrology department (an alternance work–study project: 50% university / 50% company). An interactive web platform to present and make accessible a hydrological research study on the Loire Amont watershed — featuring interactive maps, dynamic charts, and tabbed navigation built with D3.js.</p>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                 </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">C</span><span class="tag">Algorithms</span></div>
@@ -132,13 +732,19 @@
                 </div>
             </div>
         </section>
+<<<<<<< HEAD
 
         <section id="languages">
             <div class="section-title">Skills &amp; Languages</div>
+=======
+        <section id="languages" data-scroll-pos="0.08">
+            <div class="section-title">Languages</div>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
             <div class="languages-wrap">
                 <div class="lang-group">
                     <div class="lang-group-title">Programming</div>
                     <div class="lang-tags">
+<<<<<<< HEAD
                         <span class="lang-tag">Python</span>
                         <span class="lang-tag">Java</span>
                         <span class="lang-tag">C#</span>
@@ -149,11 +755,26 @@
                         <span class="lang-tag">Assembly</span>
                         <span class="lang-tag">SQL</span>
                         <span class="lang-tag">Dart</span>
+=======
+                        <a class="lang-tag" href="https://docs.python.org/3/" target="_blank" rel="noopener">Python</a>
+                        <a class="lang-tag" href="https://en.cppreference.com/w/c" target="_blank" rel="noopener">C</a>
+                        <a class="lang-tag" href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">C++</a>
+                        <a class="lang-tag" href="https://learn.microsoft.com/dotnet/csharp/" target="_blank" rel="noopener">C#</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">JavaScript</a>
+                        <a class="lang-tag" href="https://dart.dev/" target="_blank" rel="noopener">Dart</a>
+                        <a class="lang-tag" href="https://ocaml.org/" target="_blank" rel="noopener">OCaml</a>
+                        <a class="lang-tag" href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">SQL</a>
+                        <a class="lang-tag" href="https://www.swi-prolog.org/" target="_blank" rel="noopener">Prolog</a>
+                        <a class="lang-tag" href="https://en.wikipedia.org/wiki/Assembly_language" target="_blank" rel="noopener">Assembleur</a>
+                        <a class="lang-tag" href="https://www.khronos.org/opengl/" target="_blank" rel="noopener">OpenGL (GL4Dummies)</a>
+                        <a class="lang-tag" href="https://www.libsdl.org/" target="_blank" rel="noopener">SDL</a>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                     </div>
                 </div>
                 <div class="lang-group">
                     <div class="lang-group-title">Frameworks &amp; Web</div>
                     <div class="lang-tags">
+<<<<<<< HEAD
                         <span class="lang-tag">HTML/CSS</span>
                         <span class="lang-tag">JavaScript</span>
                         <span class="lang-tag">D3.js</span>
@@ -170,19 +791,33 @@
                         <span class="lang-tag">Interface design</span>
                         <span class="lang-tag">Design sprints</span>
                         <span class="lang-tag">Physicalisation</span>
+=======
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">HTML</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">CSS</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/XML" target="_blank" rel="noopener">XML</a>
+                        <a class="lang-tag" href="https://developer.mozilla.org/en-US/docs/Web/XSLT" target="_blank" rel="noopener">XSL</a>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                     </div>
                 </div>
                 <div class="lang-group">
                     <div class="lang-group-title">Spoken Languages</div>
                     <div class="lang-tags">
+<<<<<<< HEAD
                         <span class="lang-tag">French <em>(native)</em></span>
                         <span class="lang-tag">English <em>(C1)</em></span>
                         <span class="lang-tag">Chinese <em>(B1)</em></span>
                         <span class="lang-tag">Spanish <em>(A2)</em></span>
+=======
+                        <span class="lang-tag">French<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(native)</em></span>
+                        <a class="lang-tag" href="https://www.britishcouncil.fr/en/english/levels" target="_blank" rel="noopener">English<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(C1)</em></a>
+                        <span class="lang-tag">Spanish<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
+                        <span class="lang-tag">Chinese<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                     </div>
                 </div>
             </div>
         </section>
+<<<<<<< HEAD
 
         <section id="achievements">
             <div class="section-title">Education &amp; Awards</div>
@@ -193,6 +828,14 @@
                     <span class="where">Institut Polytechnique de Paris, Palaiseau</span>
                     <span class="when">Since 2026</span>
                     Courses include Design Sprint, Physicalisation and Critical UX.
+=======
+        <section id="achievements" data-scroll-pos="0.08">
+            <div class="section-title">Achievements & Diplomas</div>
+            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
+                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
+                    <strong style="color:var(--text-dark);">Licence Informatique (L3)</strong><br>
+                    Université Paris 8 — 2023 to present
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                 </li>
                 <li>
                     <strong>Bachelor's Degree in Computer Science (Licence Informatique)</strong><br>
@@ -228,6 +871,7 @@
                     <strong>Cambridge English C1 Advanced</strong>
                 </li>
             </ul>
+<<<<<<< HEAD
         </section>
 
         <section id="experience">
@@ -238,6 +882,18 @@
                     <span class="where">Paris</span>
                     <span class="when">Since 2026</span>
                     Teaching programming to children and teenagers.
+=======
+            <!-- Title : Achievements this section lists achievements and embeds related media -->
+        </section>
+        <section id="experience" data-scroll-pos="0.08">
+            <div class="section-title">Work Experience</div>
+            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
+                <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
+                    <strong style="color:var(--text-dark);">R&amp;D Alternance — EDF</strong><br>
+                    <span style="font-size:clamp(0.75rem, 2.5vw, 0.85rem); color:var(--text-light);">Alternance: a one-year work–study programme (50% university / 50% company)</span><br>
+                    <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2025 — present</span><br>
+                    Developing an interactive web platform for a watershed digital twin. Designing user-friendly interfaces and building interactive visualisations with JavaScript, D3.js and mapping libraries. Collaborating with engineers on a hydrological research modelling project.
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
                 </li>
                 <li>
                     <strong>R&amp;D Work-Study Student (Alternance) at EDF R&amp;D</strong><br>
@@ -262,8 +918,12 @@
                 </li>
             </ul>
         </section>
+<<<<<<< HEAD
 
         <section id="passions">
+=======
+        <section id="passions" data-scroll-pos="0.08" data-flag-offset="80" data-flag-pos="0.18">
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
             <div class="section-title">My Passions</div>
             <p class="passions-intro">What I do when I'm not studying. Swipe through the deck.</p>
             <div class="passions-layout">
@@ -350,12 +1010,43 @@
                         <div class="deck-dots" aria-hidden="true"></div>
                         <button type="button" class="deck-btn" id="deck-next" aria-label="Next passion">›</button>
                     </div>
+<<<<<<< HEAD
                     <p class="deck-hint">drag, swipe or use the arrow keys</p>
                 </div>
             </div>
         </section>
 
         <section id="contact">
+=======
+                <div class="passion-item">
+                    <strong>Code</strong><br>
+                    Coding is one of my passions. I took part in <a href="https://www.nuitducode.net/ndc2023#POO" target="_blank" rel="noopener">La Nuit Du Code</a> with my high-school group "Estraboise Evariste Galois" in Terminale — we won 1st place at our school. I also participated in API8 and loved it: I was fully invested and my efforts paid off. I enjoy building small websites for fun whenever I spot an interesting idea online.
+                </div>
+                <div class="passion-item">
+                    <strong>Travel</strong><br>
+                    Exploring new cultures, landscapes, and perspectives keeps me curious and inspired.
+                    <div class="visited-flags" aria-hidden="false" style="margin-top:12px;">
+                        <span class="flag" title="England">🇬🇧</span>
+                        <img class="flag flag-img" title="Wales" alt="Wales" src="https://twemoji.maxcdn.com/v/latest/svg/1f3f4-e0067-e0062-e0077-e006c-e0073-e007f.svg">
+                        <span class="flag" title="Spain">🇪🇸</span>
+                        <span class="flag" title="Italy">🇮🇹</span>
+                        <span class="flag" title="Greece">🇬🇷</span>
+                        <span class="flag" title="Cyprus">🇨🇾</span>
+                        <span class="flag" title="Turkey">🇹🇷</span>
+                        <span class="flag" title="Canada">🇨🇦</span>
+                        <span class="flag" title="Indonesia">🇮🇩</span>
+                        <span class="flag" title="Japan">🇯🇵</span>
+                        <span class="flag" title="South Korea">🇰🇷</span>
+                    </div>
+                </div>
+                <div class="passion-item">
+                    <strong>Sport</strong><br>
+                    Staying active and pushing limits — sport keeps me balanced and energised.
+                </div>
+            </div>
+        </section>
+        <section id="contact" data-scroll-pos="0.08">
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
             <div class="section-title">Contact Me</div>
             <form class="contact-form" id="contact-form" autocomplete="off">
                 <input type="text" name="from_name" placeholder="Your Name" required>
@@ -376,16 +1067,303 @@
             </div>
         </section>
     </main>
+<<<<<<< HEAD
 
     <!-- Image lightbox (opened from the passion card thumbnails) -->
     <div id="img-zoom-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Artwork viewer">
         <button type="button" class="close-btn" aria-label="Close image">✕</button>
         <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
+=======
+    <!-- Title : Image Modal this element displays enlarged images from galleries -->
+    <div id="img-zoom-modal" role="dialog" aria-hidden="true">
+        <button class="close-btn" aria-label="Close image">✕</button>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
         <img src="" alt="">
         <button type="button" class="lb-next" aria-label="Next image">›</button>
         <span class="lb-count"></span>
     </div>
 
+    <!-- Title : CV Download Modal this popup offers French/English CV download choices -->
+    <div id="cv-modal" class="cv-modal" role="dialog" aria-hidden="true" aria-label="Download CV options">
+        <div class="cv-panel" role="document">
+            <button class="cv-close" aria-label="Close">✕</button>
+            <h3>Download CV</h3>
+            <div class="cv-options">
+                <button class="cv-option" data-file="assets/CV_Lou-Ann.pdf">🇫🇷 CV en Français</button>
+                <button class="cv-option secondary" data-file="assets/CV_in_english.pdf">🇬🇧 CV in English</button>
+            </div>
+        </div>
+    </div>
+
     <script src="index.js"></script>
+<<<<<<< HEAD
+=======
+    <script>
+        (function() {
+            const logoLink = document.getElementById('logo-link');
+            const logoImg  = document.getElementById('logo-img');
+            const colors   = ['#a3c9f9','#e3f0ff','#fff','#ffd6f0','#c2f0ff','#ffe6a0'];
+            const shapes   = ['✦','✧','★','✩','•','⋆'];
+
+            function spawnSparkles() {
+                const header = document.querySelector('header');
+                const headerRect = header.getBoundingClientRect();
+                const rect = logoImg.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top  + rect.height / 2;
+                const relX = cx - headerRect.left;
+                const relY = cy - headerRect.top;
+                for (let i = 0; i < 14; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'sparkle';
+                    const angle = Math.random() * 2 * Math.PI;
+                    const dist  = 30 + Math.random() * 55;
+                    const tx    = Math.cos(angle) * dist + 'px';
+                    const ty    = Math.sin(angle) * dist + 'px';
+                    const size  = 8 + Math.random() * 12;
+                    el.style.setProperty('--tx', tx);
+                    el.style.setProperty('--ty', ty);
+                    el.style.left = relX + 'px';
+                    el.style.top  = relY + 'px';
+                    el.style.width  = size + 'px';
+                    el.style.height = size + 'px';
+                    el.style.color  = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.fontSize = size + 'px';
+                    el.style.lineHeight = '1';
+                    el.style.borderRadius = '0';
+                    el.style.background = 'transparent';
+                    el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    el.style.animationDelay = (Math.random() * 0.2) + 's';
+                    header.appendChild(el);
+                    el.addEventListener('animationend', () => el.remove());
+                }
+            }
+
+            function triggerAnimation() {
+                logoImg.classList.remove('spinning');
+                void logoImg.offsetWidth;
+                logoImg.classList.add('spinning');
+                spawnSparkles();
+            }
+
+            logoLink.addEventListener('mouseenter', triggerAnimation);
+            logoLink.addEventListener('click', triggerAnimation);
+            logoImg.addEventListener('animationend', function() {
+                logoImg.classList.remove('spinning');
+            });
+        })();
+    </script>
+    <script>
+        // Smooth, header-aware anchor scrolling for nav links
+        (function(){
+            function ensureSectionFlags() {
+                document.querySelectorAll('section').forEach(sec => {
+                    if (!sec.querySelector('.section-flag')) {
+                        const flag = document.createElement('span');
+                        flag.className = 'section-flag';
+                        flag.setAttribute('aria-hidden', 'true');
+                        // make the flag a real box so transforms affect its bounding box
+                        flag.style.display = 'block';
+                        flag.style.width = '1px';
+                        flag.style.height = '1px';
+                        flag.style.opacity = '0';
+                        // allow per-section flag offset (positive moves down, negative moves up)
+                        const offset = parseInt(sec.dataset.flagOffset || '80', 10);
+                        if (offset !== 0) flag.style.transform = `translateY(${offset}px)`;
+                        const title = sec.querySelector('.section-title');
+                        if (title && title.parentNode === sec) sec.insertBefore(flag, title);
+                        else sec.insertBefore(flag, sec.firstChild);
+                    }
+                });
+            }
+
+            let _lastManualActivation = {id: null, time: 0};
+
+            function setActiveLinkById(id) {
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                if (!id) return;
+                const el = document.querySelector(`nav a[href="#${id}"]`);
+                if (el) el.classList.add('active');
+            }
+
+            function scrollToSection(target) {
+                const header = document.querySelector('header');
+                const headerHeight = header ? header.offsetHeight : 0;
+                const extraGap = 12; // small breathing room
+                const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+                // Prefer aligning the section's title flag so the title ends up near viewport center
+                const flag = target.querySelector('.section-flag');
+                if (flag) {
+                    const flagPosPercent = parseFloat(target.dataset.flagPos) || 0.18; // default: higher on the page
+                    const desiredViewportY = Math.round(viewportH * flagPosPercent);
+                    const flagTop = flag.getBoundingClientRect().top + window.scrollY;
+                    const top = Math.max(0, flagTop - headerHeight - desiredViewportY - extraGap);
+                    window.scrollTo({ top, behavior: 'smooth' });
+                    return;
+                }
+
+                // fallback: use target's own data-scroll-pos if present
+                const rectTop = target.getBoundingClientRect().top + window.scrollY;
+                const desiredPercent = parseFloat(target.dataset.scrollPos) || 0.08;
+                const desiredViewportY = Math.round(viewportH * desiredPercent);
+                const top = Math.max(0, rectTop - headerHeight - desiredViewportY - extraGap);
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e){
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#' ) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    const id = href.replace('#','');
+                    // immediately mark clicked link as active to avoid lag
+                    setActiveLinkById(id);
+                    _lastManualActivation.id = id;
+                    _lastManualActivation.time = Date.now();
+                    scrollToSection(target);
+                    // update URL without jumping
+                    history.pushState(null, '', href);
+                });
+            });
+
+            // Handle initial load with hash (so bookmarked links align correctly)
+            window.addEventListener('DOMContentLoaded', function(){
+                ensureSectionFlags();
+                if (location.hash) {
+                    const target = document.querySelector(location.hash);
+                    if (target) {
+                        // slight delay to ensure layout/fonts settled
+                        setTimeout(() => scrollToSection(target), 60);
+                    }
+                }
+            });
+
+            // Handle browser navigation (back/forward)
+            window.addEventListener('popstate', function(){
+                if (location.hash) {
+                    const target = document.querySelector(location.hash);
+                    if (target) scrollToSection(target);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            // Recalculate scroll-margin-top on resize to help browser anchors (fallback)
+            function updateSectionMargins(){
+                const header = document.querySelector('header');
+                const h = header ? header.offsetHeight : 0;
+                // expose value to CSS so browser native anchors respect it
+                document.documentElement.style.setProperty('--header-offset', (h + 8) + 'px');
+                document.querySelectorAll('section').forEach(s => s.style.scrollMarginTop = (h + 8) + 'px');
+                ensureSectionFlags();
+            }
+            window.addEventListener('resize', updateSectionMargins);
+            window.addEventListener('DOMContentLoaded', updateSectionMargins);
+            updateSectionMargins();
+        })();
+    </script>
+    <script>
+        // Row-based scroll scaling: groups items by visual row and scales the whole row
+        (function(){
+            // selectors to include in row-scaling (container items)
+            const groupSelectors = [
+                '.projects-list > .project-card',
+                '.passions > .passion-item',
+                '.lang-tags > .lang-tag',
+                '.project-tags > .tag',
+                '.intro-layout > *'
+            ];
+
+            // standalone text elements to scale when they are NOT inside a grouped container
+            const standaloneSelectors = [
+                'section > .section-title',
+                'section h1',
+                'section h2',
+                'section h3',
+                'section p'
+            ];
+
+            function collectItems() {
+                const groups = Array.from(document.querySelectorAll(groupSelectors.join(','))).filter(el => el.offsetParent !== null);
+                const standalone = Array.from(document.querySelectorAll(standaloneSelectors.join(','))).filter(el => el.offsetParent !== null)
+                    .filter(el => {
+                        // exclude if element is inside any grouped container to avoid double-scaling
+                        return !groupSelectors.some(sel => el.closest(sel.replace(/> \.[^,]+$/, '')));
+                    });
+
+                return groups.concat(standalone);
+            }
+
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            let ticking = false;
+            let items = collectItems();
+
+            // group items into rows based on their absolute top (document space)
+            function groupRows(list) {
+                const rows = [];
+                const sorted = list.slice().sort((a,b)=> (a.getBoundingClientRect().top + window.scrollY) - (b.getBoundingClientRect().top + window.scrollY));
+                let currentRow = null;
+                const THRESH = 12; // px tolerance to consider same row
+
+                sorted.forEach(el => {
+                    const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+                    if (!currentRow || Math.abs(top - currentRow.top) > THRESH) {
+                        currentRow = { top: top, items: [el], bottom: Math.round((el.getBoundingClientRect().top + window.scrollY) + el.getBoundingClientRect().height) };
+                        rows.push(currentRow);
+                    } else {
+                        currentRow.items.push(el);
+                        const bottom = Math.round((el.getBoundingClientRect().top + window.scrollY) + el.getBoundingClientRect().height);
+                        if (bottom > currentRow.bottom) currentRow.bottom = bottom;
+                    }
+                });
+
+                return rows;
+            }
+
+            function update() {
+                ticking = false;
+                if (!items.length) return;
+                const rows = groupRows(items);
+                const viewportCenter = window.innerHeight / 2;
+                const maxDist = window.innerHeight * 0.6;
+
+                rows.forEach(row => {
+                    const rowCenterAbs = (row.top + row.bottom) / 2; // absolute document coord
+                    const rowCenterViewport = rowCenterAbs - window.scrollY; // viewport coord
+                    const dist = Math.abs(rowCenterViewport - viewportCenter);
+                    const t = clamp(1 - dist / maxDist, 0, 1);
+
+                    const minScale = 0.97;
+                    const maxScale = 1.03;
+                    const scale = minScale + (maxScale - minScale) * t;
+
+                    row.items.forEach(el => {
+                        el.style.transform = `scale(${scale})`;
+                        el.style.opacity = (0.92 + 0.08 * t).toString();
+                        el.style.zIndex = Math.round(100 + t * 200);
+                    });
+                });
+            }
+
+            function onEvent() {
+                // refresh items occasionally (e.g., responsive changes)
+                items = collectItems();
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+
+            ['scroll','resize','orientationchange','DOMContentLoaded'].forEach(e => window.addEventListener(e, onEvent, { passive: true }));
+
+            // observe DOM changes that might affect layout (e.g., images loaded)
+            const ro = new MutationObserver(() => { items = collectItems(); if (!ticking) { ticking = true; requestAnimationFrame(update); } });
+            ro.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+            // initial run
+            onEvent();
+        })();
+    </script>
+>>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
 </body>
 </html>
