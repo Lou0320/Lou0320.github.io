@@ -1,6 +1,9 @@
 # https://lou0320.github.io
-<<<<<<< HEAD
-My portfolio
+Hello !
+Here's my Portfolio, I hope you'll find what you're looking for !
+
+Lou-Ann
+
 
 ## Useful links
 
@@ -19,9 +22,3 @@ My portfolio
 ### Licence Informatique et Vidéoludisme, Université Paris 8 (2023 to 2026)
 * [Licence Informatique et Vidéoludisme](https://informatique.up8.edu/licence-iv/)
 * [Licence Informatique, Université Paris 8](https://www.univ-paris8.fr/-Licence-Informatique-585-)
-=======
-Hello !
-Here's my Portfolio, I hope you'll find what you're looking for !
-
-Lou-Ann
->>>>>>> 8401d3b3020cf85bbac19a634b63c649838c7c4d
