@@ -1,397 +1,17 @@
-    <style>
-        /* ...existing code... */
-        .bg-art {
-            position: fixed;
-            z-index: 0;
-            pointer-events: none;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            overflow: hidden;
-        }
-        .bg-shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(32px);
-            opacity: 0.28;
-        }
-        @keyframes float1 {
-            0% { transform: translate(0, 0); opacity: 0.28; }
-            12.5% { transform: translate(60px, -60px); opacity: 0.20; }
-            25% { transform: translate(100px, 0px); opacity: 0.32; }
-            37.5% { transform: translate(60px, 60px); opacity: 0.24; }
-            50% { transform: translate(0, 100px); opacity: 0.30; }
-            62.5% { transform: translate(-60px, 60px); opacity: 0.23; }
-            75% { transform: translate(-100px, 0px); opacity: 0.31; }
-            87.5% { transform: translate(-60px, -60px); opacity: 0.25; }
-            100% { transform: translate(0, 0); opacity: 0.28; }
-        }
-        @keyframes float2 {
-            0% { transform: translate(0, 0); opacity: 0.28; }
-            12.5% { transform: translate(-70px, 50px); opacity: 0.24; }
-            25% { transform: translate(-50px, 90px); opacity: 0.33; }
-            37.5% { transform: translate(40px, 75px); opacity: 0.23; }
-            50% { transform: translate(90px, 30px); opacity: 0.31; }
-            62.5% { transform: translate(75px, -50px); opacity: 0.22; }
-            75% { transform: translate(30px, -90px); opacity: 0.32; }
-            87.5% { transform: translate(-50px, -65px); opacity: 0.24; }
-            100% { transform: translate(0, 0); opacity: 0.28; }
-        }
-        @keyframes float3 {
-            0% { transform: translate(0, 0); opacity: 0.28; }
-            12.5% { transform: translate(50px, 50px); opacity: 0.23; }
-            25% { transform: translate(0, 95px); opacity: 0.31; }
-            37.5% { transform: translate(-65px, 50px); opacity: 0.22; }
-            50% { transform: translate(-90px, -30px); opacity: 0.32; }
-            62.5% { transform: translate(-40px, -80px); opacity: 0.24; }
-            75% { transform: translate(55px, -75px); opacity: 0.30; }
-            87.5% { transform: translate(80px, -20px); opacity: 0.23; }
-            100% { transform: translate(0, 0); opacity: 0.28; }
-        }
-        .bg-shape1 {
-            width: 280px; height: 280px;
-            background: var(--accent-blue);
-            top: -80px; left: -80px;
-            animation: float1 5s ease-in-out infinite;
-        }
-        .bg-shape2 {
-            width: 220px; height: 220px;
-            background: var(--pale-blue);
-            bottom: -60px; right: -60px;
-            animation: float2 6s ease-in-out infinite;
-        }
-        .bg-shape3 {
-            width: 250px; height: 250px;
-            background: #d4b8f0;
-            top: 35%; left: 55%;
-            animation: float3 6.5s ease-in-out infinite;
-        }
-        .bg-shape4 {
-            width: 200px; height: 200px;
-            background: #FFC2F3;
-            top: 60%; left: -50px;
-            animation: float1 5.5s ease-in-out infinite reverse;
-        }
-        .bg-shape5 {
-            width: 230px; height: 230px;
-            background: #c2f0ff;
-            top: 50%; left: -30px;
-            animation: float2 6s ease-in-out infinite;
-        }
-        .bg-shape6 {
-            width: 190px; height: 190px;
-            background: #ffe6a0;
-            top: 20%; left: 30%;
-            animation: float3 5.2s ease-in-out infinite;
-        }
-        .bg-shape7 {
-            width: 210px; height: 210px;
-            background: #ffd6f0;
-            bottom: 10%; right: 20%;
-            animation: float1 5.8s ease-in-out infinite reverse;
-        }
-        .bg-shape8 {
-            width: 190px; height: 190px;
-            background: #a3c9f9;
-            top: 15%; right: -40px;
-            animation: float2 6.2s ease-in-out infinite reverse;
-        }
-        .bg-shape9 {
-            width: 180px; height: 180px;
-            background: #c2f0ff;
-            top: 25%; left: 10%;
-            animation: float3 6s ease-in-out infinite;
-        }
-        .bg-shape10 {
-            width: 150px; height: 150px;
-            background: #ffd6f0;
-            bottom: 30%; left: 20%;
-            animation: float1 5.5s ease-in-out infinite;
-        }
-        .bg-shape11 {
-            width: 160px; height: 160px;
-            background: #ffe6a0;
-            top: 70%; right: 15%;
-            animation: float2 6.5s ease-in-out infinite reverse;
-        }
-        .bg-shape12 {
-            width: 140px; height: 140px;
-            background: #d4b8f0;
-            bottom: 40%; right: 40%;
-            animation: float3 5.2s ease-in-out infinite;
-        }
-        nav a {
-            /* ...existing code... */
-            position: relative;
-        }
-        nav a::after {
-            content: '';
-            display: block;
-            position: absolute;
-            left: 0; bottom: -4px;
-            width: 0%;
-            height: 3px;
-            background: var(--accent-blue);
-            border-radius: 2px;
-            transition: width 0.3s cubic-bezier(.77,0,.18,1);
-        }
-        nav a:hover::after, nav a.active::after {
-            width: 100%;
-        }
-        section {
-            /* ...existing code... */
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
-            position: relative;
-            z-index: 1 !important;
-        }
-        section.visible {
-            opacity: 1;
-            transform: none;
-        }
-        @keyframes logo-spin {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-        }
-        #logo-img {
-            transition: filter 0.3s;
-        }
-        #logo-img.spinning {
-            animation: logo-spin 0.7s cubic-bezier(.77,0,.18,1) forwards;
-        }
-        .sparkle {
-            position: fixed;
-            pointer-events: none;
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            animation: sparkle-pop 0.7s ease forwards;
-            z-index: 1 !important;
-        }
-        @keyframes sparkle-pop {
-            0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-            50%  { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
-            100% { transform: translate(calc(var(--tx)*2), calc(var(--ty)*2)) scale(0); opacity: 0; }
-        }
-        /* Passion galleries */
-        .passions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.25rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .passion-item {
-            /* transparent black panel with layered shadow */
-            background-color: rgba(0,0,0,0.56);
-            padding: 1rem;
-            border-radius: 1rem;
-            box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset,
-                rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset,
-                rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px,
-                rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px,
-                rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-            position: relative;
-            overflow: visible;
-            isolation: isolate;
-            transition: transform 0.28s cubic-bezier(.22,.9,.35,1), opacity 0.28s ease;
-            transform-origin: 50% 20%;
-            will-change: transform, opacity;
-        }
-        /* apply smooth scaling behavior to common row elements */
-        .project-card, .passion-item, .lang-tag, .tag, .photo-polaroid, .intro-layout > *,
-        section > .section-title, section h1, section h2, section h3, section p, .project-card h3, .project-card p {
-            transition: transform 0.28s cubic-bezier(.22,.9,.35,1), opacity 0.28s ease;
-            transform-origin: 50% 20%;
-            will-change: transform, opacity;
-        }
-        .passion-item::after {
-            content: '';
-            position: absolute;
-            inset: -6px;
-            border-radius: 1rem;
-            background: linear-gradient(163deg, #4ea1ff 0%, #7b4dff 100%);
-            filter: blur(10px);
-            opacity: 0.14;
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            z-index: 0;
-        }
-        .passion-item:hover::after { opacity: 0.28; transform: scale(1.02); }
-        .passion-item > * { position: relative; z-index: 1; }
-        .passion-gallery {
-            margin-top: 0.75rem;
-            margin-top: 0.75rem;
-            display: block;
-            width: 100%;
-            gap: 0.5rem;
-            align-items: center;
-            justify-items: center;
-        }
-        .passion-gallery img {
-            height: clamp(110px, 16vh, 160px); /* responsive displayed height; original files untouched */
-            width: auto;      /* preserve aspect ratio */
-            max-width: 100%;
-            object-fit: contain;
-            border-radius: 8px;
-            display: block;
-        }
-        .passion-gallery img.small-gif {
-            height: clamp(90px, 12vh, 130px); /* slightly smaller for GIF */
-        }
-        /* Responsive YouTube embed for achievements */
-        .youtube-embed {
-            position: relative;
-            width: 100%;
-            max-width: 720px;
-            margin: 1rem auto 0;
-            padding-bottom: 56.25%; /* 16:9 */
-            height: 0;
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
-        }
-        .youtube-embed.small {
-            max-width: 480px;
-            margin-top: 0.5rem;
-        }
-        .youtube-embed iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border: 0;
-        }
-        /* Repo / social icons */
-        .repo-icon {
-            width: clamp(28px, 6vw, 36px);
-            height: clamp(28px, 6vw, 36px);
-            margin-right: clamp(0.5rem, 1.5vw, 0.7rem);
-            filter: drop-shadow(0 2px 8px #0002);
-            transition: transform 0.18s ease, opacity 0.18s ease;
-            object-fit: contain;
-        }
-        .repo-icon:hover { transform: scale(1.08); }
-        /* Image zoom button + modal for art pictures */
-        /* no visible zoom buttons — panels should contain only the image and arrows */
-
-        /* Carousel / slider panel */
-        .gallery-slider {
-            position: relative;
-            width: 100%;
-            max-width: none;
-            background-color: rgba(0,0,0,0.55);
-            border-radius: 1rem;
-            padding: 0; /* remove inner padding so slider touches edges when we offset */
-            overflow: hidden;
-            box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset,
-                rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset,
-                rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px,
-                rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px,
-                rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-            isolation: isolate;
-        }
-        /* make the slider span the full width of the .passion-item (negate the item padding)
-           so there's no visible gap between the panel edge and the slide content */
-        .passion-item .gallery-slider {
-            margin-left: -1rem;
-            margin-right: -1rem;
-            width: calc(100% + 2rem);
-            border-radius: 1rem;
-        }
-        .gallery-slider::after {
-            content: '';
-            position: absolute;
-            inset: -6px;
-            border-radius: 1rem;
-            background: linear-gradient(163deg, #4ea1ff 0%, #7b4dff 100%);
-            filter: blur(10px);
-            opacity: 0.12;
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            z-index: 0;
-        }
-        .gallery-slider:hover::after { opacity: 0.26; transform: scale(1.02); }
-        .gallery-slider > * { position: relative; z-index: 1; }
-        .gallery-slider .slides {
-            display: flex;
-            transition: transform 1.6s cubic-bezier(.22,.9,.35,1);
-            width: 100%;
-            opacity: 1;
-        }
-        .gallery-slider .slides .slide-img {
-            flex: 0 0 100%;
-            width: 100%;
-            max-height: 340px;
-            object-fit: contain;
-            border-radius: 8px;
-            background: #0b0b0b33;
-            display: block;
-        }
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.45);
-            color: #fff;
-            border: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 20px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-        }
-        .slider-arrow.prev { left: 12px; }
-        .slider-arrow.next { right: 12px; }
-        /* captions removed — panels show only the image */
-        @media (max-width: 720px) {
-            .gallery-slider { max-width: none; }
-            .passion-gallery .img-zoom-wrap img { height: 180px; }
-        }
-        #img-zoom-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.75);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            padding: 20px;
-        }
-        #img-zoom-modal.open { display: flex; }
-        #img-zoom-modal img {
-            max-width: 95%;
-            max-height: 95%;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-        }
-        #img-zoom-modal .close-btn {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            background: transparent;
-            border: 2px solid #fff;
-            color: #fff;
-            padding: 6px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 700;
-            backdrop-filter: blur(4px);
-        }
-    </style>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Lou-Ann Coquard-Morel | Portfolio</title>
+    <meta name="description" content="Portfolio of Lou-Ann Coquard-Morel, M1 student in Interaction, Graphics and Design at Institut Polytechnique de Paris.">
     <link rel="icon" type="image/x-icon" href="assets/logo.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-    <body>
-    <div class="bg-art">
+<body>
+    <div class="bg-art" aria-hidden="true">
         <div class="bg-shape bg-shape1"></div>
         <div class="bg-shape bg-shape2"></div>
         <div class="bg-shape bg-shape3"></div>
@@ -406,56 +26,23 @@
         <div class="bg-shape bg-shape12"></div>
     </div>
     <header>
-            <script>
-                // ...existing code...
-                // Section fade-in on scroll
-                function revealSections() {
-                    document.querySelectorAll('section').forEach(section => {
-                        const rect = section.getBoundingClientRect();
-                        if (rect.top < window.innerHeight - 80) {
-                            section.classList.add('visible');
-                        }
-                    });
-                }
-                window.addEventListener('scroll', revealSections);
-                window.addEventListener('DOMContentLoaded', revealSections);
-                // Nav active link highlight
-                function setActiveNav() {
-                    const scrollPos = window.scrollY + 100;
-                    document.querySelectorAll('section').forEach(section => {
-                        const id = section.id;
-                        const navLink = document.querySelector(`nav a[href="#${id}"]`);
-                        if (navLink) {
-                            const offset = section.offsetTop;
-                            const height = section.offsetHeight;
-                            if (scrollPos >= offset && scrollPos < offset + height) {
-                                navLink.classList.add('active');
-                            } else {
-                                navLink.classList.remove('active');
-                            }
-                        }
-                    });
-                }
-                window.addEventListener('scroll', setActiveNav);
-                window.addEventListener('DOMContentLoaded', setActiveNav);
-            </script>
-        <a href="#whoami" id="logo-link" style="display:inline-flex; align-items:center;"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo" style="height:clamp(50px, 12vw, 90px); width:auto; display:block;"></a>
+        <a href="#whoami" id="logo-link"><img id="logo-img" src="assets/logo.png" alt="Lou-Ann logo"></a>
         <nav>
             <a href="#whoami">Who am I?</a>
             <a href="#projects">My Projects</a>
-            <a href="#languages">Languages</a>
-            <a href="#achievements">Achievements</a>
+            <a href="#languages">Skills</a>
+            <a href="#achievements">Education</a>
             <a href="#experience">Experience</a>
             <a href="#passions">My Passions</a>
             <a href="#contact">Contact Me</a>
         </nav>
     </header>
     <main>
-        <section id="whoami" class="intro">
+        <section id="whoami" class="intro visible">
             <div class="intro-layout">
                 <div class="intro-photo-wrap">
                     <div class="photo-polaroid">
-                        <img src="assets/me.jpg" alt="Lou-Ann" class="photo-me">
+                        <img src="assets/web/me.webp" alt="Lou-Ann" class="photo-me" width="480" height="640">
                         <div class="polaroid-caption">hello world ! ✩°˖🫐</div>
                     </div>
                     <div class="sticker-placeholder sticker-1">🫐✩°˖</div>
@@ -465,9 +52,9 @@
                 <div class="intro-text">
                     <div class="intro-hello">⋆｡˚ hello, i'm ˚｡⋆</div>
                     <h1>Lou-Ann<br>Coquard-Morel</h1>
-                    <p>Computer Science Student, Artist &amp; Explorer</p>
+                    <p>HCI &amp; Interaction Design Student, Artist &amp; Explorer</p>
                     <div class="intro-bio">
-                        Computer science student at Université Paris 8, currently in my L3 year, working in parallel as an R&D alternance at EDF (alternance is a French program that combines full-time university studies with part-time professional experience). I blend creativity with logic — part coder, part artist, part traveller, always curious.
+                        I'm an M1 student in <a href="https://www.ip-paris.fr/education/niveau-master-et-ingenieur/masters/mention-informatique/master-interaction-graphique-et-design" target="_blank" rel="noopener">Interaction, Graphics and Design (IGD)</a> at Institut Polytechnique de Paris. I blend science and creativity, I'm part coder, part artist and part traveller.
                     </div>
                     <div class="intro-cta-row">
                         <a href="#projects" class="intro-cta">See my work ↓</a>
@@ -476,203 +63,298 @@
                 </div>
             </div>
         </section>
+
         <section id="projects">
             <div class="section-title">My Projects</div>
             <div class="projects-list">
                 <div class="project-card">
-                    <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span></div>
-                    <h3>The Loulou Phone</h3>
-                    <p>A Gartic Phone-inspired game with a real-time multiplayer server, built as a university final project. Players draw and guess in live rounds powered by Flask and WebSockets.</p>
-                    <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
-                        <a href="https://github.com/Lou0320/loulou_phone/" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/github.png" alt="GitHub" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
-                        </a>
-                    </div>
+                    <div class="project-tags"><span class="tag">Research</span><span class="tag">HCI</span><span class="tag">Ongoing</span></div>
+                    <h3>Character Customisation as a Gateway to Learning</h3>
+                    <p>A guided research project at IP Paris, supervised by Simon Perrault. I'm designing an interactive system to study how character customisation can make people want to learn about a subject, using Celtic mythology as the case study.</p>
                 </div>
                 <div class="project-card">
-                    <div class="project-tags"><span class="tag">GL4Dummies</span><span class="tag">SDL</span><span class="tag">🥇 API8 2025</span></div>
+                    <div class="project-tags"><span class="tag">Design Sprint</span><span class="tag">Prototyping</span><span class="tag">UX</span></div>
+                    <h3>Sustainable Fashion App</h3>
+                    <p>A group app prototype made during the Design Sprint course at IP Paris. It suggests sustainable alternatives to fast fashion.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">D3.js</span><span class="tag">EDF R&amp;D</span></div>
+                    <h3>Watershed Digital Twin <small>(Jumeau numérique de bassin versant)</small></h3>
+                    <p>Built during my work-study year at EDF R&amp;D. A web platform for domain experts that presents a <a href="https://www.edf.fr/groupe-edf/innover/rd-un-savoir-faire-mondial/rd-experience/univers-environnement-et-climat/la-rd-et-la-ressource-en-eau/les-travaux-de-la-rd" target="_blank" rel="noopener">hydrology research study</a> on the Loire Amont watershed, with interactive maps and charts made in D3.js.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-tags"><span class="tag">C</span><span class="tag">GL4Dummies</span><span class="tag">1st Prize API8 2025</span></div>
                     <h3>Kirby's Adventure</h3>
-                    <p>A graphic programming project presented at the API8 contest in 2025 — and won 1st place! A few minutes coded video where Kirby invites you out to party with his friend, built entirely with GL4Dummies.</p>
-                    <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
-                        <a href="https://github.com/Lou0320/demo_kirby" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/github.png" alt="GitHub" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=ZA84KkezSdM" target="_blank" rel="noopener" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/youtube.png" alt="YouTube" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">Watch video</span>
-                        </a>
+                    <p>A short animated graphics demo made with GL4Dummies, in which Kirby invites you to a party with his friend. It won 1st prize at the API8 2025 contest.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Lou0320/demo_kirby" target="_blank" rel="noopener"><img src="assets/github.png" alt="GitHub" class="repo-icon"><span>GitHub repo</span></a>
+                        <a href="https://www.youtube.com/watch?v=ZA84KkezSdM" target="_blank" rel="noopener"><img src="assets/youtube.png" alt="YouTube" class="repo-icon"><span>Watch video</span></a>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-tags"><span class="tag">HTML/CSS</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span><span class="tag">D3.js</span><span class="tag">Alternance</span></div>
-                    <h3>Watershed Digital Twin <span style="font-size:0.85rem;font-family:inherit;">(Jumeau numérique de bassin versant)</span></h3>
-                    <p>An alternance project built during my L3 year at EDF's R&D Hydrology department (alternance: a French program combining full-time studies with part-time professional experience). An interactive web platform to present and make accessible a hydrological research study on the Loire Amont watershed — featuring interactive maps, dynamic charts, and tabbed navigation built with D3.js.</p>
+                    <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">WebSockets</span></div>
+                    <h3>The Loulou Phone</h3>
+                    <p>A real-time multiplayer draw-and-guess web game, built as a university final project with Flask and WebSockets.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Lou0320/loulou_phone/" target="_blank" rel="noopener"><img src="assets/github.png" alt="GitHub" class="repo-icon"><span>GitHub repo</span></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Security</span></div>
+                    <h3>Shhh... App</h3>
+                    <p>An encrypted chat app built as a group project for a security class. I implemented the Diffie-Hellman key exchange.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+                    <h3>My Travel App</h3>
+                    <p>A mobile app to plan trips and keep track of the budget.</p>
                 </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">C</span><span class="tag">Algorithms</span></div>
-                    <h3>Travelling Salesman Problem <span style="font-size:0.85rem;font-family:inherit;">(Le problème du voyageur de commerce)</span></h3>
-                    <p>A university project tackling the Travelling Salesman Problem. I implemented a 2-opt algorithm and a simplified Lin-Kernighan heuristic using Hamiltonian cycles to find near-optimal routes.</p>
-                </div>
-                <div class="project-card">
-                    <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android Studio</span><span class="tag">Security</span><span class="tag">Diffie-Hellman</span></div>
-                    <h3>Shhh... App</h3>
-                    <p>An encrypted safe chat mobile app built for a security class as a group project. I implemented the Diffie-Hellman key exchange to ensure end-to-end encrypted communications between users.</p>
+                    <h3>Travelling Salesman Problem <small>(Le problème du voyageur de commerce)</small></h3>
+                    <p>Finding near-optimal routes with 2-opt and a simplified Lin-Kernighan heuristic.</p>
                 </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">OCaml</span></div>
                     <h3>Nonogram</h3>
-                    <p>A playable implementation of the Nonogram logic puzzle, developed in OCaml as a university project. Focuses on constraint satisfaction and functional programming.</p>
-                    <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
-                        <a href="https://github.com/Lou0320/nonogram/" target="_blank" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/github.png" alt="GitHub" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
-                        </a>
+                    <p>A playable Nonogram logic puzzle written in OCaml, based on constraint satisfaction.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Lou0320/nonogram/" target="_blank" rel="noopener"><img src="assets/github.png" alt="GitHub" class="repo-icon"><span>GitHub repo</span></a>
                     </div>
                 </div>
                 <div class="project-card">
                     <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
                     <h3>Kirby Storybook Escape Game</h3>
-                    <p>A narrative escape game website where you play as the main character trying to escape a story after upsetting Kirby. A purely front-end creative project combining storytelling and design.</p>
-                    <div style="margin-top: 18px; display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1rem); flex-wrap: wrap;">
-                        <a href="https://github.com/Lou0320/kirby_storybook_escapegame/" target="_blank" style="display: flex; align-items: center; text-decoration: none;">
-                            <img src="assets/github.png" alt="GitHub" class="repo-icon">
-                            <span style="font-size: clamp(0.8rem, 2.5vw, 0.92rem); color: #444; font-family: inherit; opacity: 0.85;">GitHub repo</span>
-                        </a>
+                    <p>A narrative escape-game website where you try to escape a story after upsetting Kirby. A personal front-end project.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Lou0320/kirby_storybook_escapegame/" target="_blank" rel="noopener"><img src="assets/github.png" alt="GitHub" class="repo-icon"><span>GitHub repo</span></a>
                     </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android Studio</span></div>
-                    <h3>My Travel App</h3>
-                    <p>A mobile travel planning app built with Flutter and Dart in Android Studio for a university project. Lets you plan and manage trips, organise your itinerary, and keep track of your budget all in one place.</p>
                 </div>
             </div>
         </section>
+
         <section id="languages">
-            <div class="section-title">Languages</div>
+            <div class="section-title">Skills &amp; Languages</div>
             <div class="languages-wrap">
                 <div class="lang-group">
                     <div class="lang-group-title">Programming</div>
                     <div class="lang-tags">
                         <span class="lang-tag">Python</span>
+                        <span class="lang-tag">Java</span>
+                        <span class="lang-tag">C#</span>
                         <span class="lang-tag">C</span>
                         <span class="lang-tag">C++</span>
-                        <span class="lang-tag">C#</span>
-                        <span class="lang-tag">JavaScript</span>
-                        <span class="lang-tag">Dart</span>
                         <span class="lang-tag">OCaml</span>
-                        <span class="lang-tag">SQL</span>
                         <span class="lang-tag">Prolog</span>
-                        <span class="lang-tag">Assembleur</span>
+                        <span class="lang-tag">Assembly</span>
+                        <span class="lang-tag">SQL</span>
+                        <span class="lang-tag">Dart</span>
                     </div>
                 </div>
                 <div class="lang-group">
-                    <div class="lang-group-title">Web &amp; Markup</div>
+                    <div class="lang-group-title">Frameworks &amp; Web</div>
                     <div class="lang-tags">
-                        <span class="lang-tag">HTML</span>
-                        <span class="lang-tag">CSS</span>
+                        <span class="lang-tag">HTML/CSS</span>
+                        <span class="lang-tag">JavaScript</span>
+                        <span class="lang-tag">D3.js</span>
+                        <span class="lang-tag">Flask</span>
+                        <span class="lang-tag">Flutter</span>
+                        <span class="lang-tag">Qt</span>
+                        <span class="lang-tag">SDL/OpenGL</span>
+                    </div>
+                </div>
+                <div class="lang-group">
+                    <div class="lang-group-title">Design</div>
+                    <div class="lang-tags">
+                        <span class="lang-tag">Prototyping</span>
+                        <span class="lang-tag">Interface design</span>
+                        <span class="lang-tag">Design sprints</span>
+                        <span class="lang-tag">Physicalisation</span>
                     </div>
                 </div>
                 <div class="lang-group">
                     <div class="lang-group-title">Spoken Languages</div>
                     <div class="lang-tags">
-                        <span class="lang-tag">French<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(native)</em></span>
-                        <span class="lang-tag">English<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(C1)</em></span>
-                        <span class="lang-tag">Spanish<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
-                        <span class="lang-tag">Chinese<em style="font-size:clamp(0.65rem, 2vw, 0.85rem);">(A2)</em></span>
+                        <span class="lang-tag">French <em>(native)</em></span>
+                        <span class="lang-tag">English <em>(C1)</em></span>
+                        <span class="lang-tag">Chinese <em>(B1)</em></span>
+                        <span class="lang-tag">Spanish <em>(A2)</em></span>
                     </div>
                 </div>
             </div>
         </section>
+
         <section id="achievements">
-            <div class="section-title">Achievements & Diplomas</div>
-            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
-                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
-                    <strong style="color:var(--text-dark);">Licence Informatique (L3)</strong><br>
-                    Université Paris 8 — 2023 to present
+            <div class="section-title">Education &amp; Awards</div>
+            <div class="lang-group-title">Education</div>
+            <ul class="timeline">
+                <li>
+                    <strong>Master 1 in Computer Science: <a href="https://www.ip-paris.fr/education/niveau-master-et-ingenieur/masters/mention-informatique/master-interaction-graphique-et-design" target="_blank" rel="noopener">Interaction, Graphics and Design (IGD)</a></strong><br>
+                    <span class="where">Institut Polytechnique de Paris, Palaiseau</span>
+                    <span class="when">Since 2026</span>
+                    Courses include Design Sprint, Physicalisation and Critical UX.
                 </li>
-                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
-                    <strong style="color:var(--text-dark);">Baccalauréat — Mention Très Bien</strong><br>
-                    Lycée Evariste Galois, Sartrouville — 2023
+                <li>
+                    <strong>Bachelor's Degree in Computer Science (Licence Informatique)</strong><br>
+                    <span class="where">Université Paris 8, Saint-Denis</span>
+                    <span class="when">2023 to 2026</span>
                 </li>
-                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
-                    <strong style="color:var(--text-dark);">1st Prize API8 2025 — Track 1</strong><br>
-                    Best project award at the <a href="https://api8.fr" target="_blank" rel="noopener" style="color:var(--accent-blue);text-decoration:none;">API8</a> graphics programming contest
+                <li>
+                    <strong>Baccalauréat, Mention Très Bien</strong><br>
+                    <span class="where">Lycée Évariste Galois, Sartrouville</span>
+                    <span class="when">2023</span>
+                </li>
+            </ul>
+            <div class="lang-group-title">Awards &amp; Certifications</div>
+            <ul class="timeline">
+                <li>
+                    <strong>1st Prize, API8 (Track 1)</strong><br>
+                    <span class="when">2025</span>
+                    Won at the <a href="https://api8.fr" target="_blank" rel="noopener">API8</a> graphics programming contest with <em>Kirby's Adventure</em>.
                     <div class="youtube-embed small" aria-label="API8 Kirby's Adventure video">
-                        <iframe src="https://www.youtube.com/embed/ZA84KkezSdM" title="Kirby's Adventure — API8 2025 (Winner)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/ZA84KkezSdM" title="Kirby's Adventure, API8 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                 </li>
-                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
-                    <strong style="color:var(--text-dark);">Cambridge English Certificate — C1 Advanced</strong>
+                <li>
+                    <strong>1st in my high school at <a href="https://www.nuitducode.net/ndc2023#POO" target="_blank" rel="noopener">La Nuit du Code</a></strong><br>
+                    <span class="when">2023</span>
+                    With my team "Estraboise Evariste Galois".
                 </li>
-                <li style="margin-bottom: clamp(1rem, 3vw, 1.5rem);">
-                    <strong style="color:var(--text-dark);">Certification PIX</strong> — 2023
+                <li>
+                    <strong>PIX Certification</strong>
+                    <span class="when">2023</span>
+                </li>
+                <li>
+                    <strong>Cambridge English C1 Advanced</strong>
                 </li>
             </ul>
-            <!-- moved embed into the API8 list item -->
         </section>
+
         <section id="experience">
-            <div class="section-title">Work Experience</div>
-            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: clamp(0.95rem, 3vw, 1.15rem);">
-                <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
-                    <strong style="color:var(--text-dark);">R&amp;D Alternance — EDF</strong><br>
-                    <span style="font-size:clamp(0.75rem, 2.5vw, 0.85rem); color:var(--text-light);">Alternance: a French program combining full-time university studies with part-time professional experience</span><br>
-                    <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2025 — present</span><br>
-                    Developing an interactive web platform for a watershed digital twin. Designing user-friendly interfaces and building interactive visualisations with JavaScript, D3.js and mapping libraries. Collaborating with engineers on a hydrological research modelling project.
+            <div class="section-title">Experience</div>
+            <ul class="timeline">
+                <li>
+                    <strong>Programming Teacher at Academy AI Robot</strong><br>
+                    <span class="where">Paris</span>
+                    <span class="when">Since 2026</span>
+                    Teaching programming to children and teenagers.
                 </li>
-                <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
-                    <strong style="color:var(--text-dark);">Welcome Agent (CDD &amp; Interim) — Tour Eiffel</strong><br>
-                    <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2024 — 2025</span><br>
-                    Front-of-house reception at one of the world's most visited landmarks.
+                <li>
+                    <strong>R&amp;D Work-Study Student (Alternance) at EDF R&amp;D</strong><br>
+                    <span class="when">2025 to 2026</span>
+                    Built a website for the digital twin of a river watershed, with interactive maps and visualisations in D3.js. I also took part in a <a href="https://www.edf.fr/groupe-edf/innover/rd-un-savoir-faire-mondial/rd-experience/univers-environnement-et-climat/la-rd-et-la-ressource-en-eau/les-travaux-de-la-rd" target="_blank" rel="noopener">research modelling project</a> with engineers.
                 </li>
-                <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
-                    <strong style="color:var(--text-dark);">Private Tutor &amp; Homework Help</strong><br>
-                    <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2023 — 2025</span>
+                <li>
+                    <strong>Visitor Reception Agent at the Eiffel Tower</strong><br>
+                    <span class="where">Paris, fixed-term and temporary contracts</span>
+                    <span class="when">2024 to 2025</span>
+                    Welcoming and guiding visitors.
                 </li>
-                <li style="margin-bottom: clamp(1.5rem, 4vw, 2rem);">
-                    <strong style="color:var(--text-dark);">Observation Internship — EDF R&amp;D</strong><br>
-                    <span style="font-size:clamp(0.85rem, 2.5vw, 0.95rem); color:var(--accent-blue);">2020 — 2021</span><br>
-                    Observed the R&amp;D branch, exchanged with PhD students and engineers.
+                <li>
+                    <strong>Private Tutor</strong><br>
+                    <span class="where">Homework help and private lessons</span>
+                    <span class="when">2023 to 2025</span>
+                </li>
+                <li>
+                    <strong>Observation Internship at EDF R&amp;D</strong><br>
+                    <span class="when">2020 to 2021</span>
+                    Observed the R&amp;D division and exchanged with PhD students and engineers.
                 </li>
             </ul>
         </section>
+
         <section id="passions">
             <div class="section-title">My Passions</div>
-            <div class="passions">
-                    <div class="passion-item">
-                        <strong>Digital Art</strong><br>
-                        These are digital works created as personal projects, commissions, or assets for university projects. I make them using my phone, a tablet and my computer — I also create pixel art for games and similar projects.
-                        <div class="passion-gallery">
-                            <img src="assets/digital_art_1.png" alt="Digital art 1">
-                            <img src="assets/digital_art_2.png" alt="Digital art 2">
-                            <img src="assets/digital_art_3.png" alt="Digital art 3">
-                            <img src="assets/digital_art_4.gif" alt="Digital art 4" class="small-gif">
-                        </div>
+            <p class="passions-intro">What I do when I'm not studying. Swipe through the deck.</p>
+            <div class="passions-layout">
+                <ol class="passion-index" role="tablist" aria-label="Passions"></ol>
+                <div class="deck-wrap">
+                    <div class="deck" id="passion-deck" aria-roledescription="card deck">
+                        <article class="p-card" data-title="Digital &amp; Pixel Art">
+                            <div class="p-cover">
+                                <img class="cover-img" src="assets/web/digital_art_2_thumb.webp" alt="Digital illustration of a girl in a purple night city" loading="lazy">
+                                <span class="p-badge">01</span>
+                            </div>
+                            <div class="p-body">
+                                <div class="p-chips"><span>Commissions</span><span>Pixel art</span><span>Game assets</span></div>
+                                <h3>Digital &amp; Pixel Art</h3>
+                                <p>Personal pieces, commissions and assets for university projects. I also make pixel art for games.</p>
+                                <div class="p-thumbs">
+                                    <button type="button" data-full="assets/web/digital_art_1_full.webp"><img src="assets/web/digital_art_1_thumb.webp" alt="Chibi girl holding a nail-art sign" loading="lazy"></button>
+                                    <button type="button" data-full="assets/web/digital_art_2_full.webp"><img src="assets/web/digital_art_2_thumb.webp" alt="Girl in a purple night city" loading="lazy"></button>
+                                    <button type="button" data-full="assets/web/digital_art_3_full.webp"><img src="assets/web/digital_art_3_thumb.webp" alt="Chibi character with a purple cat hat" loading="lazy"></button>
+                                    <button type="button" data-full="assets/digital_art_4.gif" data-pixel><img class="pixel" src="assets/digital_art_4.gif" alt="Animated pixel skull" loading="lazy"></button>
+                                    <button type="button" data-full="assets/pixel1.png" data-pixel><img class="pixel" src="assets/pixel1.png" alt="Pixel blueberries" loading="lazy"></button>
+                                    <button type="button" data-full="assets/pixel2.png" data-pixel><img class="pixel" src="assets/pixel2.png" alt="Pixel jar" loading="lazy"></button>
+                                    <button type="button" data-full="assets/pixel3.png" data-pixel><img class="pixel" src="assets/pixel3.png" alt="Pixel star" loading="lazy"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="p-card" data-title="Painting, Drawing &amp; Crafts">
+                            <div class="p-cover">
+                                <img class="cover-img" src="assets/web/art_4_thumb.webp" alt="Lou-Ann painting on the floor surrounded by paints" loading="lazy">
+                                <span class="p-badge">02</span>
+                            </div>
+                            <div class="p-body">
+                                <div class="p-chips"><span>Painting</span><span>Drawing</span><span>Beadwork</span></div>
+                                <h3>Painting, Drawing &amp; Crafts</h3>
+                                <p>I paint and draw, and I also make beaded necklaces and 3D beaded flowers, like lilies.</p>
+                                <div class="p-thumbs">
+                                    <button type="button" data-full="assets/web/art_1_full.webp"><img src="assets/web/art_1_thumb.webp" alt="Painting of a manta ray in a starry ocean" loading="lazy"></button>
+                                    <button type="button" data-full="assets/web/art_2_full.webp"><img src="assets/web/art_2_thumb.webp" alt="Painting of a river between green hedges" loading="lazy"></button>
+                                    <button type="button" data-full="assets/web/art_3_full.webp"><img src="assets/web/art_3_thumb.webp" alt="Pencil portrait of a girl" loading="lazy"></button>
+                                    <button type="button" data-full="assets/web/art_4_full.webp"><img src="assets/web/art_4_thumb.webp" alt="Painting session" loading="lazy"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="p-card" data-title="Code &amp; Web Design">
+                            <div class="p-cover">
+                                <img class="cover-img" src="assets/web/code_cover.webp" alt="Laptop with code open next to a hot chocolate in a café" style="object-position: 50% 62%;" loading="lazy">
+                                <span class="p-badge">03</span>
+                            </div>
+                            <div class="p-body">
+                                <div class="p-chips"><span>Hackathons</span><span>Contests</span><span>Side projects</span></div>
+                                <h3>Code &amp; Web Design</h3>
+                                <p>I took part in <a href="https://www.nuitducode.net/ndc2023#POO" target="_blank" rel="noopener">La Nuit du Code</a> in high school (1st at my school) and in <a href="https://api8.fr" target="_blank" rel="noopener">API8</a>, which I won. I build small websites for fun whenever I spot an interesting idea.</p>
+                            </div>
+                        </article>
+
+                        <article class="p-card" data-title="Mythology">
+                            <div class="p-cover">
+                                <img class="cover-img" src="assets/web/mythology_cover.webp" alt="Illustration by Stephen Reid of a Celtic warrior and a woman on a rampart" style="object-position: 50% 18%;" loading="lazy">
+                                <span class="p-badge">04</span>
+                            </div>
+                            <div class="p-body">
+                                <div class="p-chips"><span>Legends</span><span>Celtic myths</span><span>Research</span></div>
+                                <h3>Mythology</h3>
+                                <p>Myths and legends fascinate me. My M1 research project even uses Celtic mythology as its case study.</p>
+                            </div>
+                        </article>
+
+                        <article class="p-card" data-title="Travel">
+                            <div class="p-cover">
+                                <img class="cover-img" src="assets/web/travel_cover.webp" alt="Snowy mountains seen from a plane window" style="object-position: 50% 58%;" loading="lazy">
+                                <span class="p-badge">05</span>
+                            </div>
+                            <div class="p-body">
+                                <div class="p-chips"><span>Cultures</span><span>Landscapes</span><span>Languages</span></div>
+                                <h3>Travel</h3>
+                                <p>Discovering new cultures and places keeps me curious and inspired. So far I've been to Canada, England, South Korea, Japan, Indonesia, Spain and the Netherlands, among others.</p>
+                            </div>
+                        </article>
                     </div>
-                    <div class="passion-item">
-                        <strong>Art (painting, drawing, crafts)</strong><br>
-                        I'm a very creative maker — these are some of my personal projects in painting, drawing and crafts. I also enjoy building necklaces and 3D beaded flowers, like lilies.
-                        <div class="passion-gallery">
-                            <img src="assets/art_1.png" alt="Art 1">
-                            <img src="assets/art_2.png" alt="Art 2">
-                            <img src="assets/art_3.png" alt="Art 3">
-                        </div>
+                    <div class="deck-controls">
+                        <button type="button" class="deck-btn" id="deck-prev" aria-label="Previous passion">‹</button>
+                        <div class="deck-dots" aria-hidden="true"></div>
+                        <button type="button" class="deck-btn" id="deck-next" aria-label="Next passion">›</button>
                     </div>
-                <div class="passion-item">
-                    <strong>Code</strong><br>
-                    Coding is one of my passions. I took part in <a href="https://www.nuitducode.net/ndc2023#POO" target="_blank" rel="noopener">La Nuit Du Code</a> with my high-school group "Estraboise Evariste Galois" in Terminale — we won 1st place at our school. I also participated in API8 and loved it: I was fully invested and my efforts paid off. I enjoy building small websites for fun whenever I spot an interesting idea online.
-                </div>
-                <div class="passion-item">
-                    <strong>Travel</strong><br>
-                    Exploring new cultures, landscapes, and perspectives keeps me curious and inspired.
-                </div>
-                <div class="passion-item">
-                    <strong>Sport</strong><br>
-                    Staying active and pushing limits — sport keeps me balanced and energised.
+                    <p class="deck-hint">drag, swipe or use the arrow keys</p>
                 </div>
             </div>
         </section>
+
         <section id="contact">
             <div class="section-title">Contact Me</div>
             <form class="contact-form" id="contact-form" autocomplete="off">
@@ -683,173 +365,27 @@
             </form>
             <div style="margin-top:2.5rem; display:flex; justify-content:center; gap:clamp(1rem, 4vw, 2rem); align-items:center; flex-wrap:wrap;">
                 <a href="mailto:loucm2006@gmail.com" title="loucm2006@gmail.com">
-                    <img src="assets/gmail.png" alt="Gmail" style="width:clamp(36px, 10vw, 48px); height:clamp(36px, 10vw, 48px); object-fit:contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
+                    <img src="assets/gmail.png" alt="Gmail" class="repo-icon" style="width:clamp(36px, 10vw, 48px); height:clamp(36px, 10vw, 48px); margin:0;">
                 </a>
                 <a href="https://www.linkedin.com/in/lou-ann-c-aa5327320/" target="_blank" rel="noopener" title="LinkedIn">
-                    <img src="assets/linkedin.png" alt="LinkedIn" style="width:clamp(36px, 10vw, 48px); height:clamp(36px, 10vw, 48px); object-fit:contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
+                    <img src="assets/linkedin.png" alt="LinkedIn" class="repo-icon" style="width:clamp(36px, 10vw, 48px); height:clamp(36px, 10vw, 48px); margin:0;">
                 </a>
                 <a href="https://github.com/Lou0320/" target="_blank" rel="noopener" title="GitHub">
-                    <img src="assets/github.png" alt="GitHub" class="repo-icon">
+                    <img src="assets/github.png" alt="GitHub" class="repo-icon" style="width:clamp(36px, 10vw, 48px); height:clamp(36px, 10vw, 48px); margin:0;">
                 </a>
             </div>
         </section>
     </main>
-    <!-- Image zoom modal (used by the zoom buttons injected on gallery images) -->
-    <div id="img-zoom-modal" role="dialog" aria-hidden="true">
-        <button class="close-btn" aria-label="Close image">✕</button>
+
+    <!-- Image lightbox (opened from the passion card thumbnails) -->
+    <div id="img-zoom-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Artwork viewer">
+        <button type="button" class="close-btn" aria-label="Close image">✕</button>
+        <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
         <img src="" alt="">
+        <button type="button" class="lb-next" aria-label="Next image">›</button>
+        <span class="lb-count"></span>
     </div>
 
     <script src="index.js"></script>
-    <script>
-        (function() {
-            const logoLink = document.getElementById('logo-link');
-            const logoImg  = document.getElementById('logo-img');
-            const colors   = ['#a3c9f9','#e3f0ff','#fff','#ffd6f0','#c2f0ff','#ffe6a0'];
-            const shapes   = ['✦','✧','★','✩','•','⋆'];
-
-            function spawnSparkles() {
-                const rect = logoImg.getBoundingClientRect();
-                const cx = rect.left + rect.width / 2;
-                const cy = rect.top  + rect.height / 2;
-                for (let i = 0; i < 14; i++) {
-                    const el = document.createElement('span');
-                    el.className = 'sparkle';
-                    const angle = Math.random() * 2 * Math.PI;
-                    const dist  = 30 + Math.random() * 55;
-                    const tx    = Math.cos(angle) * dist + 'px';
-                    const ty    = Math.sin(angle) * dist + 'px';
-                    const size  = 8 + Math.random() * 12;
-                    el.style.setProperty('--tx', tx);
-                    el.style.setProperty('--ty', ty);
-                    el.style.left = cx + 'px';
-                    el.style.top  = cy + 'px';
-                    el.style.width  = size + 'px';
-                    el.style.height = size + 'px';
-                    el.style.color  = colors[Math.floor(Math.random() * colors.length)];
-                    el.style.fontSize = size + 'px';
-                    el.style.lineHeight = '1';
-                    el.style.borderRadius = '0';
-                    el.style.background = 'transparent';
-                    el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
-                    el.style.animationDelay = (Math.random() * 0.2) + 's';
-                    document.body.appendChild(el);
-                    el.addEventListener('animationend', () => el.remove());
-                }
-            }
-
-            function triggerAnimation() {
-                logoImg.classList.remove('spinning');
-                void logoImg.offsetWidth;
-                logoImg.classList.add('spinning');
-                spawnSparkles();
-            }
-
-            logoLink.addEventListener('mouseenter', triggerAnimation);
-            logoLink.addEventListener('click', triggerAnimation);
-            logoImg.addEventListener('animationend', function() {
-                logoImg.classList.remove('spinning');
-            });
-        })();
-    </script>
-    <script>
-        // Row-based scroll scaling: groups items by visual row and scales the whole row
-        (function(){
-            // selectors to include in row-scaling (container items)
-            const groupSelectors = [
-                '.projects-list > .project-card',
-                '.passions > .passion-item',
-                '.lang-tags > .lang-tag',
-                '.project-tags > .tag',
-                '.intro-layout > *'
-            ];
-
-            // standalone text elements to scale when they are NOT inside a grouped container
-            const standaloneSelectors = [
-                'section > .section-title',
-                'section h1',
-                'section h2',
-                'section h3',
-                'section p'
-            ];
-
-            function collectItems() {
-                const groups = Array.from(document.querySelectorAll(groupSelectors.join(','))).filter(el => el.offsetParent !== null);
-                const standalone = Array.from(document.querySelectorAll(standaloneSelectors.join(','))).filter(el => el.offsetParent !== null)
-                    .filter(el => {
-                        // exclude if element is inside any grouped container to avoid double-scaling
-                        return !groupSelectors.some(sel => el.closest(sel.replace(/> \.[^,]+$/, '')));
-                    });
-
-                return groups.concat(standalone);
-            }
-
-            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-            let ticking = false;
-            let items = collectItems();
-
-            // group items into rows based on their absolute top (document space)
-            function groupRows(list) {
-                const rows = [];
-                const sorted = list.slice().sort((a,b)=> (a.getBoundingClientRect().top + window.scrollY) - (b.getBoundingClientRect().top + window.scrollY));
-                let currentRow = null;
-                const THRESH = 12; // px tolerance to consider same row
-
-                sorted.forEach(el => {
-                    const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
-                    if (!currentRow || Math.abs(top - currentRow.top) > THRESH) {
-                        currentRow = { top: top, items: [el], bottom: Math.round((el.getBoundingClientRect().top + window.scrollY) + el.getBoundingClientRect().height) };
-                        rows.push(currentRow);
-                    } else {
-                        currentRow.items.push(el);
-                        const bottom = Math.round((el.getBoundingClientRect().top + window.scrollY) + el.getBoundingClientRect().height);
-                        if (bottom > currentRow.bottom) currentRow.bottom = bottom;
-                    }
-                });
-
-                return rows;
-            }
-
-            function update() {
-                ticking = false;
-                if (!items.length) return;
-                const rows = groupRows(items);
-                const viewportCenter = window.innerHeight / 2;
-                const maxDist = window.innerHeight * 0.6;
-
-                rows.forEach(row => {
-                    const rowCenterAbs = (row.top + row.bottom) / 2; // absolute document coord
-                    const rowCenterViewport = rowCenterAbs - window.scrollY; // viewport coord
-                    const dist = Math.abs(rowCenterViewport - viewportCenter);
-                    const t = clamp(1 - dist / maxDist, 0, 1);
-
-                    const minScale = 0.97;
-                    const maxScale = 1.03;
-                    const scale = minScale + (maxScale - minScale) * t;
-
-                    row.items.forEach(el => {
-                        el.style.transform = `scale(${scale})`;
-                        el.style.opacity = (0.92 + 0.08 * t).toString();
-                        el.style.zIndex = Math.round(100 + t * 200);
-                    });
-                });
-            }
-
-            function onEvent() {
-                // refresh items occasionally (e.g., responsive changes)
-                items = collectItems();
-                if (!ticking) { ticking = true; requestAnimationFrame(update); }
-            }
-
-            ['scroll','resize','orientationchange','DOMContentLoaded'].forEach(e => window.addEventListener(e, onEvent, { passive: true }));
-
-            // observe DOM changes that might affect layout (e.g., images loaded)
-            const ro = new MutationObserver(() => { items = collectItems(); if (!ticking) { ticking = true; requestAnimationFrame(update); } });
-            ro.observe(document.body, { childList: true, subtree: true, attributes: true });
-
-            // initial run
-            onEvent();
-        })();
-    </script>
 </body>
 </html>
